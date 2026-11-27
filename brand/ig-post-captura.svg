@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-labelledby="t">
+  <title id="t">Publicación cuadrada con captura de proyecto real</title>
+  <!-- EDITABLE: sustituye el rectángulo gris por una captura real; difumina datos sensibles. -->
+  <rect width="1080" height="1080" fill="#F2F0EA"/>
+  <text x="64" y="92" fill="#A51F28" font-family="IBM Plex Mono, monospace" font-size="28" letter-spacing="5">PROYECTO REAL · (001)</text>
+  <rect x="64" y="150" width="952" height="620" fill="#303030"/>
+  <rect x="64" y="150" width="952" height="620" fill="none" stroke="#111111" stroke-width="8"/>
+  <text x="540" y="480" fill="#A6A6A6" font-family="Inter, Segoe UI, sans-serif" font-size="34" text-anchor="middle">Aquí va la captura real del sitio</text>
+  <text x="540" y="535" fill="#A6A6A6" font-family="Inter, Segoe UI, sans-serif" font-size="28" text-anchor="middle">Ejemplo: captures/carfilms.webp</text>
+  <rect x="600" y="300" width="340" height="8" fill="#A51F28"/>
+  <circle cx="940" cy="304" r="16" fill="#A51F28"/>
+  <text x="64" y="840" fill="#111111" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="64" font-weight="700">Car Films</text>
+  <text x="64" y="900" fill="#111111" font-family="Inter, Segoe UI, sans-serif" font-size="32">Landing page · responsive · contacto por WhatsApp</text>
+  <text x="64" y="1010" fill="#A51F28" font-family="IBM Plex Mono, monospace" font-size="26" letter-spacing="4">KAEL CORE® · NOT EQUAL.</text>
+</svg>

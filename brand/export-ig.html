@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exportar plantillas de Instagram — Kael Core</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 32px; background: #111; color: #F2F0EA; font-family: Inter, "Segoe UI", sans-serif; }
+  h1 { font-family: "Space Grotesk", sans-serif; font-size: 2rem; margin: 0 0 8px; }
+  p { color: #A6A6A6; margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; max-width: 1100px; }
+  .card { border: 1px solid #303030; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .card h2 { font-size: 1rem; margin: 0; }
+  .card small { color: #A6A6A6; font-family: "IBM Plex Mono", monospace; }
+  img { width: 100%; height: auto; background: #222; }
+  button { background: #A51F28; color: #F2F0EA; border: 0; padding: 12px; font-family: "IBM Plex Mono", monospace; cursor: pointer; }
+  button:hover { background: #FF5A55; color: #111; }
+</style>
+</head>
+<body>
+  <h1>Plantillas de Instagram</h1>
+  <p>Edita el SVG correspondiente en <code>brand/</code> y usa estos botones para descargar el PNG listo para publicar.</p>
+  <div class="grid" id="grid"></div>
+
+<script>
+const templates = [
+  { file: 'ig-carousel-portada.svg', name: 'Carrusel · portada', w: 1080, h: 1350 },
+  { file: 'ig-carousel-interno.svg', name: 'Carrusel · interno', w: 1080, h: 1350 },
+  { file: 'ig-cierre-cta.svg', name: 'Carrusel · cierre CTA', w: 1080, h: 1350 },
+  { file: 'ig-reel-cover.svg', name: 'Portada de reel', w: 1080, h: 1920 },
+  { file: 'ig-story-3capas.svg', name: 'Historia 3 capas', w: 1080, h: 1920 },
+  { file: 'ig-post-captura.svg', name: 'Post con captura', w: 1080, h: 1080 },
+];
+
+const grid = document.getElementById('grid');
+
+templates.forEach((t) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <h2>${t.name}</h2>
+    <small>${t.w}×${t.h}</small>
+    <img src="${t.file}" alt="Vista previa de ${t.name}">
+    <button type="button">Descargar PNG</button>`;
+
+  card.querySelector('button').addEventListener('click', async () => {
+    const source = await (await fetch(t.file)).text();
+    const svg = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svg);
+    const image = new Image();
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = reject;
+      image.src = url;
+    });
+    const canvas = document.createElement('canvas');
+    canvas.width = t.w;
+    canvas.height = t.h;
+    canvas.getContext('2d').drawImage(image, 0, 0, t.w, t.h);
+    URL.revokeObjectURL(url);
+    const link = document.createElement('a');
+    link.download = t.file.replace('.svg', '.png');
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>

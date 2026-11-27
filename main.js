@@ -10,9 +10,9 @@
   'use strict';
 
   /* ── Configuración de carga ──────────────────────────────
-     Ajusta el retardo para hacer visible el skeleton.
-     Pon 0 para producción (carga instantánea).            */
-  const LOADING_DELAY = 400;
+     El HTML ya contiene el contenido real: no hace falta
+     retardo ni skeleton. Boot inmediato en el próximo tick. */
+  const LOADING_DELAY = 0;
 
   const $ = (id) => document.getElementById(id);
 
@@ -78,14 +78,14 @@
 
     const name = CONFIG.brand && CONFIG.brand.name;
     if (name) $('navLogoName').textContent = name;
-    if (CONFIG.brand && CONFIG.brand.symbol) $('navLogoSymbol').textContent = CONFIG.brand.symbol;
+    if (CONFIG.brand && CONFIG.brand.symbol && $('navLogoSymbol')) $('navLogoSymbol').textContent = CONFIG.brand.symbol;
   }
 
   /* ── Hero ──────────────────────────────────────────────── */
   function renderHero() {
     const b = CONFIG.brand || {};
     $('heroKicker').innerHTML = `${b.kicker || ''} <span class="symbol">${b.symbol || '≠'}</span>`;
-    $('heroTitle').innerHTML = `${b.name || 'Kael Core'}<span class="reg">${b.registered || ''}</span>`;
+    $('heroTitle').innerHTML = `${b.headline || ''} <span class="accent">${b.headlineAccent || b.name || 'Kael Core'}</span>`;
     $('heroTagline').innerHTML = `<span class="symbol">${b.symbol || '≠'}</span> ${b.tagline || ''}`;
     $('heroDesc').textContent = b.description || '';
     $('metaRole').textContent = b.role || '';
@@ -106,17 +106,16 @@
     setBusy($('marqueeTrack'), false);
   }
 
-  /* ── Stats ─────────────────────────────────────────────── */
-  function renderStats() {
-    const c = $('statsGrid');
-    const items = Array.isArray(CONFIG.stats) ? CONFIG.stats : [];
-    if (!items.length) { c.innerHTML = emptyStateHTML('Aún no hay cifras para mostrar.'); setBusy(c, false); return; }
+  /* ── Compromisos (sin cifras no verificadas) ───────────── */
+  function renderCommitments() {
+    const c = $('commitmentsGrid');
+    const items = Array.isArray(CONFIG.commitments) ? CONFIG.commitments : [];
+    if (!items.length || !c) return;
     c.innerHTML = items.map((s) => `
       <div class="stat-item reveal">
-        <div class="stat-value">${s.value}</div>
+        <div class="stat-value stat-value--word">${s.value}</div>
         <div class="stat-label">${s.label}</div>
       </div>`).join('');
-    setBusy(c, false);
   }
 
   /* ── Servicios ─────────────────────────────────────────── */
@@ -124,13 +123,21 @@
     const c = $('servicesGrid');
     const items = Array.isArray(CONFIG.services) ? CONFIG.services : [];
     if (!items.length) { c.innerHTML = emptyStateHTML('No hay servicios publicados todavía.'); setBusy(c, false); return; }
-    c.innerHTML = items.map((s) => `
+    c.innerHTML = items.map((s) => {
+      const url = waLink(`Hola, me interesa: ${s.title}. ¿Me pasas precios y plazos?`) || '#';
+      const list = Array.isArray(s.deliverables) && s.deliverables.length
+        ? `<ul class="service-list">${s.deliverables.map((d) => `<li>${d}</li>`).join('')}</ul>`
+        : '';
+      return `
       <article class="service-card reveal">
         <span class="service-number">${s.number || ''} /</span>
         <div class="service-icon"><i class="fa-solid ${s.icon || 'fa-circle'}" aria-hidden="true"></i></div>
         <h3>${s.title}</h3>
         <p>${s.description}</p>
-      </article>`).join('');
+        ${list}
+        <a class="service-link" href="${url}" target="_blank" rel="noopener">Cotizar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </article>`;
+    }).join('');
     setBusy(c, false);
   }
 
@@ -181,8 +188,8 @@
       return;
     }
     const o = CONFIG.offer;
-    $('offerBadge').textContent = o.badge || 'Oferta';
-    $('offerIndex').textContent = (o.number ? o.number + ' — ' : '') + 'Oferta especial';
+    $('offerBadge').textContent = o.badge || 'PAQUETE';
+    $('offerIndex').textContent = (o.number ? o.number + ' — ' : '') + (o.badge || 'PAQUETE');
     $('offerTitle').textContent = o.title || '';
     $('offerOld').textContent = o.oldPrice || '';
     $('offerNow').innerHTML = o.price
@@ -198,12 +205,38 @@
       ? feats.map((f) => `<li><i class="fa-solid fa-check" aria-hidden="true"></i> ${f}</li>`).join('')
       : '<li>Detalles a convenir</li>';
 
-    const url = waLink(`Hola, me interesa: ${o.title || 'la oferta'}`);
+    const msg = (CONFIG.contact.messages && CONFIG.contact.messages.pack) || `Hola, me interesa: ${o.title || 'la oferta'}`;
+    const url = waLink(msg);
     setLink($('offerCta'), url);
     $('offerCtaLabel').textContent = o.ctaLabel || 'Contactar';
 
     setBusy($('offerFeatures'), false);
     setBusy(card, false);
+  }
+
+  /* ── Proceso ───────────────────────────────────────────── */
+  function renderProcess() {
+    const c = $('processSteps');
+    if (!c) return;
+    const items = Array.isArray(CONFIG.process) ? CONFIG.process : [];
+    c.innerHTML = items.map((p) => `
+      <article class="process-step reveal">
+        <span class="process-number">${p.number}</span>
+        <h3>${p.title}</h3>
+        <p>${p.text}</p>
+      </article>`).join('');
+  }
+
+  /* ── FAQ ───────────────────────────────────────────────── */
+  function renderFAQ() {
+    const c = $('faqList');
+    if (!c) return;
+    const items = Array.isArray(CONFIG.faq) ? CONFIG.faq : [];
+    c.innerHTML = items.map((f, i) => `
+      <details class="faq-item reveal"${i === 0 ? ' open' : ''}>
+        <summary>${f.q}</summary>
+        <p>${f.a}</p>
+      </details>`).join('');
   }
 
   /* ── Testimonios — carrusel ────────────────────────────── */
@@ -230,7 +263,6 @@
     track.innerHTML = items.map((t, i) => `
       <article class="testi-card carousel-slide" role="group" aria-roledescription="diapositiva"
                aria-label="${i + 1} de ${items.length}" aria-hidden="${i !== 0}">
-        <div class="testi-stars" aria-label="5 de 5 estrellas">★★★★★</div>
         <p class="testi-text">“${t.quote}”</p>
         <div class="testi-author">
           <div class="testi-avatar" aria-hidden="true">${(t.author || '·').charAt(0)}</div>
@@ -316,9 +348,11 @@
 
   /* ── Enlaces de WhatsApp ───────────────────────────────── */
   function renderWhatsApp() {
-    const url = waLink(CONFIG.contact.whatsappText || 'Hola.');
-    setLink($('waFloat'), url);
-    setLink($('ctaWhatsapp'), url);
+    const m = CONFIG.contact.messages || {};
+    setLink($('waFloat'), waLink(CONFIG.contact.whatsappText || 'Hola.'));
+    setLink($('ctaWhatsapp'), waLink(CONFIG.contact.whatsappText || 'Hola.'));
+    setLink($('heroWhatsapp'), waLink(m.hero || CONFIG.contact.whatsappText || 'Hola.'));
+    setLink($('faqWhatsapp'), waLink(m.faq || CONFIG.contact.whatsappText || 'Hola.'));
   }
 
   /* ── Interacciones ─────────────────────────────────────── */
@@ -331,12 +365,22 @@
       burger.setAttribute('aria-expanded', String(open));
       burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
     });
-    links.querySelectorAll('a').forEach((a) =>
-      a.addEventListener('click', () => {
-        links.classList.remove('open');
-        burger.setAttribute('aria-expanded', 'false');
-      })
-    );
+    function closeMenu() {
+      links.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Abrir menú');
+    }
+    links.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && links.classList.contains('open')) {
+        closeMenu();
+        burger.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (links.classList.contains('open') && !burger.contains(e.target) && !links.contains(e.target)) closeMenu();
+    });
   }
 
   function initReveal() {
@@ -384,11 +428,13 @@
       guard($('navLinks'), renderNav);
       guard(document.querySelector('#hero .hero-main'), renderHero);
       guard($('marqueeTrack'), renderMarquee);
-      guard($('statsGrid'), renderStats);
+      guard($('commitmentsGrid'), renderCommitments);
       guard($('servicesGrid'), renderServices);
       guard($('manifesto'), renderManifesto);
       guard($('masonry'), renderProjects);
+      guard($('processSteps'), renderProcess);
       guard($('offerCard'), renderOffer);
+      guard($('faqList'), renderFAQ);
       guard($('testimonialCarousel'), renderTestimonials);
       guard($('footerContent'), renderFooter);
       renderWhatsApp();

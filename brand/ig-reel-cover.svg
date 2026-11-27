@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="t">
+  <title id="t">Portada de reel con gancho hablado</title>
+  <!-- EDITABLE: gancho. Evita texto importante en los últimos 250 px (UI de Instagram). -->
+  <rect width="1080" height="1920" fill="#111111"/>
+  <rect width="1080" height="1920" fill="none" stroke="#303030" stroke-width="128"/>
+  <g transform="translate(64 96) scale(1.4)">
+    <path d="M25 39H95M25 81H95M36 91L84 29" stroke="#F2F0EA" stroke-width="12" stroke-linecap="square" fill="none"/>
+  </g>
+  <text x="64" y="430" fill="#FF5A55" font-family="IBM Plex Mono, monospace" font-size="32" letter-spacing="6">REEL · (001)</text>
+  <text x="64" y="760" fill="#F2F0EA" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="120" font-weight="700">3 errores</text>
+  <text x="64" y="900" fill="#F2F0EA" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="120" font-weight="700">que hacen</text>
+  <text x="64" y="1040" fill="#B8F23B" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="120" font-weight="700">lenta tu web</text>
+  <text x="64" y="1180" fill="#A6A6A6" font-family="Inter, Segoe UI, sans-serif" font-size="40">Consejo práctico de Kael Core</text>
+  <text x="64" y="1600" fill="#F2F0EA" font-family="IBM Plex Mono, monospace" font-size="28" letter-spacing="4">KAEL CORE® · NOT EQUAL.</text>
+</svg>

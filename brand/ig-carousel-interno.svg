@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" role="img" aria-labelledby="t">
+  <title id="t">Slide interno de carrusel con una idea por pantalla</title>
+  <!-- EDITABLE: índice, titular y tres ideas. Una idea por slide. -->
+  <rect width="1080" height="1350" fill="#111111"/>
+  <rect x="0" y="0" width="14" height="1350" fill="#FF5A55"/>
+  <text x="64" y="112" fill="#FF5A55" font-family="IBM Plex Mono, monospace" font-size="30" letter-spacing="6">(002)</text>
+  <text x="64" y="330" fill="#F2F0EA" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="86" font-weight="700">Una idea por slide.</text>
+  <text x="64" y="420" fill="#A6A6A6" font-family="Inter, Segoe UI, sans-serif" font-size="36">Así se lee rápido desde el celular.</text>
+  <g fill="#F2F0EA" font-family="Inter, Segoe UI, sans-serif" font-size="40">
+    <circle cx="86" cy="580" r="10" fill="#B8F23B"/><text x="124" y="592">Diseño a medida, sin plantillas genéricas</text>
+    <circle cx="86" cy="690" r="10" fill="#B8F23B"/><text x="124" y="702">Se ve bien en móvil, tablet y PC</text>
+    <circle cx="86" cy="800" r="10" fill="#B8F23B"/><text x="124" y="812">Contacto directo por WhatsApp</text>
+  </g>
+  <line x1="64" y1="900" x2="1016" y2="900" stroke="#303030" stroke-width="2"/>
+  <text x="64" y="1240" fill="#F2F0EA" font-family="IBM Plex Mono, monospace" font-size="28" letter-spacing="4">KAEL CORE® · NOT EQUAL.</text>
+</svg>

@@ -1,81 +1,105 @@
 # KAEL CORE® — Portfolio
 
-Sitio personal de **Kael Core** — *Digital Independent Creator*.
-Identidad: **Industrial Cyber Brutalism** · Concepto: **NOT EQUAL**.
+Sitio personal de **Kael Core** — *desarrollo web freelance*.
+Identidad: **Industrial Cyber Brutalism** · Concepto: **NOT EQUAL** · Símbolo: **≠**.
 
 ## Estructura
 
 | Archivo | Qué contiene |
 |---|---|
-| `index.html` | Esqueleto semántico del sitio (no editar contenido aquí) |
-| `styles.css` | Todo el diseño: paleta, tipografía, secciones, responsive |
-| `config.js` | **✏️ Todo el contenido editable** (ofertas, servicios, proyectos, testimonios, contacto) |
-| `main.js` | Renderiza el contenido desde `config.js` + animaciones e interacciones |
-| `logo.png`, `game-*.png`, `project-placeholder.svg` | Recursos visuales |
+| `index.html` | Esqueleto semántico y contenido inicial indexable |
+| `styles.css` | Diseño: tokens, paleta, tipografía, secciones, responsive |
+| `config.js` | **✏️ Todo el contenido editable**: marcas, oferta, servicios, proceso, FAQ, proyectos, testimonios y contacto |
+| `main.js` | Renderiza `config.js` + menú, carrusel, progreso y reveal |
+| `ascii-lava.js` | Fondo ASCII animado del hero (canvas, sin dependencias) |
+| `assets/` | Logo en SVG, variantes accesibles, favicon e imagen OG |
+| `brand/` | Plantillas SVG de Instagram, exportadores y guiones comerciales |
+| `captures/`, `game-*.png`, `project-placeholder.svg` | Recursos visuales |
 
-## Cómo cambiar la oferta / precio
+## Editar el contenido
 
-Abre `config.js` y edita el objeto `offer`:
+Abre `config.js`. No hace falta tocar HTML ni JS.
+
+- `brand` — nombre, titular, descripción, manifiesto y principios.
+- `nav` — enlaces del menú.
+- `contact` — WhatsApp, Instagram y mensajes prellenados por origen.
+- `commitments` — compromisos en vez de cifras no verificadas.
+- `services` — tarjetas con `number`, `icon`, `title`, `description` y `deliverables`.
+- `offer` — paquete, precio, notas, features y CTA.
+- `process` — pasos de contratación.
+- `faq` — preguntas y respuestas.
+- `projects` — proyectos del masonry (`title`, `image`, `tags`, `link`, `aspect`).
+- `testimonials` — **solo testimonios autorizados** (`quote`, `author`, `role`).
+
+### Precio del paquete
 
 ```js
 offer: {
-  badge: "Oferta especial",
-  title: "2 Landing Pages Personalizadas",
-  oldPrice: "$800.000",
-  price: "$300.000",
+  badge: "PAQUETE",
+  title: "Pack 2 Landing Pages",
+  price: "$600.000",
   currency: "COP",
-  note: "Landing individual $400.000 · Web completa desde $700.000 COP",
-  timerLabel: "Oferta por tiempo limitado · dos landing pages",
+  note: "Diseño a medida · responsive · WhatsApp · SEO básico. Dominio y hosting aparte.",
   features: [ "...", "..." ],
-  ctaLabel: "Quiero las 2 Landing Pages",
+  ctaLabel: "Quiero el Pack 2 Landing Pages",
 },
 ```
 
-No hace falta tocar HTML ni JS: la tarjeta de oferta se genera sola.
+Dominio, hosting y mantenimiento se presentan como conceptos separados en la FAQ; no se incluyen en el precio del paquete.
 
-## Cómo editar el resto del contenido
+## Logo y assets de marca
 
-En el mismo `config.js`:
+El símbolo es un `≠` con trazo rojo profundo `#A51F28` sobre fondo claro.
 
-- `services` — tarjetas de servicios (`number`, `icon`, `title`, `description`)
-- `projects` — proyectos del masonry (`title`, `image`, `tags`, `link`, `aspect`)
-- `testimonials` — reseñas (`quote`, `author`, `role`)
-- `stats` — cifras (`value`, `label`)
-- `contact` — WhatsApp e Instagram
-- `brand` — nombre, símbolo `≠`, tagline, manifiesto
+- `assets/logo-kael-core.svg` — rojo profundo, solo sobre fondos claros.
+- `assets/logo-kael-core-light.svg` — crema `#F2F0EA`, para fondos oscuros como la navbar.
+- `assets/logo-kael-core-red-on-dark.svg` — rojo accesible `#FF5A55`, alternativa sobre fondo oscuro.
+- `assets/favicon.svg`, `assets/favicon-32.png`, `assets/favicon-192.png`, `assets/apple-touch-icon.png`.
+- `assets/og-image.png` — tarjeta social de 1200×630.
+- `assets/ig-profile.png` — imagen cuadrada de 320×320 para Instagram.
+
+Para regenerar los PNG:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File brand\export-assets.ps1
+```
+
+## Instagram
+
+- `brand/CALENDARIO-INSTAGRAM.md`: perfil, biografía, 12 piezas y destacadas.
+- `brand/GUIONES-COMERCIALES.md`: 6 guiones de WhatsApp con placeholders.
+- `brand/ig-*.svg`: 6 plantillas editables (feed 4:5, cuadrado, reels e historias).
+- `brand/export-ig.html`: abre en local y descarga cada plantilla como PNG.
+
+El handle confirmado es `@kaelcore143`. No se publican cifras ni testimonios sin autorización escrita.
+
+## Hero
+
+El fondo es una lámpara de lava ASCII dibujada en canvas con caracteres `.:-=+*#%@` en verde `#B8F23B`, bajo un velo oscuro que mantiene legibles el titular y los labels. Se pausa fuera de pantalla y con la pestaña oculta; con `prefers-reduced-motion` sigue animando al 45% de velocidad porque el movimiento es parte del diseño solicitado.
 
 ## Diseño y estados
 
-- **Tokens**: colores, tipografías, espaciados, bordes, sombras y movimiento están en `:root` (inicio de `styles.css`). Modificar allí mantiene consistencia global.
-- **Modo oscuro**: es el estado por defecto; no hay variante clara.
-- **Carga**: las secciones muestran skeletons con animación shimmer. El retardo se controla con `LOADING_DELAY` en `main.js` (pon `0` para carga instantánea).
-- **Sin datos**: si un array (`projects`, `services`, `testimonials`, `stats`) está vacío, la sección muestra un estado “Sin contenido”.
-- **Errores**: cada sección tiene un estado de error si falla su render; además hay un banner global si `config.js` no carga.
-- **Enlaces**: si falta `contact.whatsapp`, los botones de WhatsApp se deshabilitan con `aria-disabled`.
+- **Tokens**: colores, tipografías, espaciados, bordes y movimiento en `:root` de `styles.css`.
+- **Contraste**: `#A51F28` se usa solo sobre fondos claros (6,52:1); para texto sobre oscuro se usa `#FF5A55`.
+- **Carga**: el HTML ya trae el contenido real; `LOADING_DELAY = 0` y no hay skeletons.
+- **Sin datos**: las listas vacías muestran un estado “Sin contenido” cuando aplica.
+- **Errores**: cada sección está protegida; si falla el render, permanece el HTML estático.
+- **Enlaces**: si falta `contact.whatsapp`, los botones se deshabilitan con `aria-disabled`.
 
 ## Accesibilidad
 
-- Skip link “Saltar al contenido”, `aria-busy` durante la carga y `:focus-visible` con contorno ácido.
-- Todas las imágenes tienen `alt`; los iconos son decorativos (`aria-hidden="true"`).
-- botones/navegación con nombres accesibles; contraste AA (rojo de texto `#FF5A55` sobre fondo oscuro).
-- Respeta `prefers-reduced-motion`.
-
-## Iconos
-
-Usan [Font Awesome 6](https://fontawesome.com/icons) (clases `fa-solid` / `fa-brands`).
-Para cambiar un icono de servicio, busca el nombre en la web de Font Awesome y ponlo en `icon`.
-
-## Tipografías
-
-Space Grotesk (titulares) · Inter (cuerpo) · IBM Plex Mono (etiquetas/numeración).
+- Skip link, navegación por teclado y cierre del menú con `Escape`.
+- Imágenes decorativas con `aria-hidden` y botones con nombres accesibles.
+- FAQ con `<details>` nativo.
+- Contraste AA en textos sobre fondo oscuro.
 
 ## Ver el sitio en local
 
 ```bash
-python -m http.server 8000
-# abre http://localhost:8000
+python -m http.server 8123
+# abre http://localhost:8123
 ```
 
 ## Despliegue
 
-GitHub Pages con dominio personalizado (`CNAME` → `kaelcore143.com`).
+GitHub Pages con dominio personalizado (`CNAME` → `kaelcore143.com`). `robots.txt` referencia `sitemap.xml`.

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" role="img" aria-labelledby="t">
+  <title id="t">Cierre de carrusel con llamada a la acción</title>
+  <!-- EDITABLE: CTA y mensaje. Fondo claro: el rojo profundo #A51F28 sí cumple contraste AA. -->
+  <rect width="1080" height="1350" fill="#F2F0EA"/>
+  <g transform="translate(440 150) scale(1.7)">
+    <path d="M25 39H95M25 81H95M36 91L84 29" stroke="#A51F28" stroke-width="12" stroke-linecap="square" fill="none"/>
+  </g>
+  <text x="64" y="590" fill="#111111" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="96" font-weight="700">¿Tu negocio necesita</text>
+  <text x="64" y="700" fill="#111111" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="96" font-weight="700">una web clara?</text>
+  <text x="64" y="800" fill="#111111" font-family="Inter, Segoe UI, sans-serif" font-size="38">Cuéntame qué haces y te paso propuesta.</text>
+  <rect x="64" y="900" width="620" height="120" rx="0" fill="#A51F28"/>
+  <text x="374" y="978" fill="#F2F0EA" font-family="IBM Plex Mono, monospace" font-size="36" text-anchor="middle" letter-spacing="2">COTIZA POR WHATSAPP</text>
+  <text x="64" y="1240" fill="#111111" font-family="IBM Plex Mono, monospace" font-size="28" letter-spacing="4">KAEL CORE® · NOT EQUAL.</text>
+</svg>
