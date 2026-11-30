@@ -14,7 +14,7 @@ Identidad: **Industrial Cyber Brutalism** · Concepto: **NOT EQUAL** · Símbolo
 | `ascii-lava.js` | Fondo ASCII animado del hero (canvas, sin dependencias) |
 | `assets/` | Logo en SVG, variantes accesibles, favicon e imagen OG |
 | `brand/` | Plantillas SVG de Instagram, exportadores y guiones comerciales |
-| `captures/`, `game-*.png`, `project-placeholder.svg` | Recursos visuales |
+| `captures/`, `game-*.png`, `project-placeholder.svg` | Capturas WebP de proyectos y recursos visuales |
 
 ## Editar el contenido
 
@@ -30,6 +30,20 @@ Abre `config.js`. No hace falta tocar HTML ni JS.
 - `faq` — preguntas y respuestas.
 - `projects` — proyectos del masonry (`title`, `image`, `tags`, `link`, `aspect`).
 - `testimonials` — **solo testimonios autorizados** (`quote`, `author`, `role`).
+
+### Proyectos publicados
+
+El portafolio muestra cinco proyectos desde `config.js`. Las tarjetas estáticas de `index.html` deben mantenerse alineadas para que el contenido siga visible sin JavaScript.
+
+| Proyecto | Tipo | Enlace |
+|---|---|---|
+| Salupi Crochet | Catálogo artesanal con pedidos por WhatsApp | [salupicrochet.com](https://salupicrochet.com) |
+| Car Films | Landing page de estética vehicular | [steticavehicularcarfilms.com](https://steticavehicularcarfilms.com) |
+| Café Nōva | Sitio para cafetería artesanal | [Caf-N-va](https://kaelcore143-cpu.github.io/Caf-N-va/) |
+| Polarlux Detailing | Landing page de polarizado y PPF en Medellín | [POLARLUX_DETAILING](https://kaelcore143-cpu.github.io/POLARLUX_DETAILING/) |
+| Polarisound | Landing page de polarizado para autos y hogares en Medellín | [Polarisound](https://kaelcore143-cpu.github.io/Polarisound/) |
+
+Las capturas viven en `captures/` en WebP de 1280×800. Al reemplazar una imagen, conserva el nombre y sube el sufijo `?v=` en `config.js` e `index.html` para invalidar la caché.
 
 ### Precio del paquete
 
@@ -77,6 +91,8 @@ El handle confirmado es `@kaelcore143`. No se publican cifras ni testimonios sin
 
 El fondo es una lámpara de lava ASCII dibujada en canvas con caracteres `.:-=+*#%@` en verde `#B8F23B`, bajo un velo oscuro que mantiene legibles el titular y los labels. Se pausa fuera de pantalla y con la pestaña oculta; con `prefers-reduced-motion` sigue animando al 45% de velocidad porque el movimiento es parte del diseño solicitado.
 
+El tamaño del titular se controla con `--text-hero` en `:root` de `styles.css`.
+
 ## Diseño y estados
 
 - **Tokens**: colores, tipografías, espaciados, bordes y movimiento en `:root` de `styles.css`.
@@ -103,3 +119,6 @@ python -m http.server 8123
 ## Despliegue
 
 GitHub Pages con dominio personalizado (`CNAME` → `kaelcore143.com`). `robots.txt` referencia `sitemap.xml`.
+
+- GitHub Pages: https://kaelcore143-cpu.github.io/portfolio/
+- Dominio: https://kaelcore143.com/
