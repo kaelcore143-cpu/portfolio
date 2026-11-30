@@ -169,6 +169,17 @@ const CONFIG = {
       linkLabel: "Ver sitio",
       aspect: "16/10",
     },
+    {
+      number: "03",
+      title: "Café Nōva",
+      description: "Sitio para cafetería artesanal: café de especialidad, postres, menú, galería y contacto.",
+      image: "captures/cafe-nova.webp",
+      alt: "Captura real de la portada del sitio Café Nōva",
+      tags: ["Sitio web", "Cafetería", "Responsive"],
+      link: "https://kaelcore143-cpu.github.io/Caf-N-va/",
+      linkLabel: "Ver sitio",
+      aspect: "16/10",
+    },
   ],
 
   /* ── Proceso de contratación ───────────────────────────── */
