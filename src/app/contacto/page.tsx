@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { PageHero, ProcessGrid, SectionHeading } from "@/components/ui";
+import { FaqList, PageHero, ProcessGrid, SectionHeading } from "@/components/ui";
 import { WaLink } from "@/components/WaLink";
-import { contact, process } from "@/content/site";
+import { contact, faq, process } from "@/content/site";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -72,6 +72,13 @@ export default function ContactoPage() {
         <div className="section-inner">
           <SectionHeading index="(002) — Qué pasa después" title="De la consulta" accent="a la entrega" />
           <ProcessGrid steps={process} />
+        </div>
+      </section>
+
+      <section id="preguntas" className="section section--alt" aria-label="Preguntas frecuentes">
+        <div className="section-inner">
+          <SectionHeading index="(003) — Preguntas frecuentes" title="Antes de" accent="escribirme" />
+          <FaqList items={faq} />
         </div>
       </section>
     </>

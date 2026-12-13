@@ -1240,3 +1240,100 @@ body { background: transparent; color: var(--color-text); }
 .compare-yes { color: #111111; }
 .marquee { background: #111111; color: #FFFFFF; }
 .marquee .symbol, .marquee-track span { color: #FFFFFF; }
+
+/* ============================================================
+   27. DISTRIBUCIÓN (permanente) — reorganización de la home
+   Solo estructura: tamaños, grillas y espacios. Los colores salen
+   de los tokens, así que esto sigue valiendo al quitar el modo boceto.
+   ============================================================ */
+:root { --text-hero: clamp(2.5rem, 5vw, 4.4rem); }
+
+.section { padding: clamp(4.5rem, 8vw, 7.5rem) var(--gutter); }
+.section--alt { background: var(--color-surface); }
+.section-head { margin-bottom: clamp(2.5rem, 4.5vw, 3.5rem); }
+.section-more { margin-top: var(--space-7); }
+.section-actions { margin-top: var(--space-7); }
+
+/* Hero: texto a la izquierda, captura de un proyecto a la derecha */
+.hero--split { min-height: auto; padding: calc(var(--nav-height) + clamp(3rem, 8vw, 6rem)) var(--gutter) clamp(3.5rem, 7vw, 6rem); }
+.hero--split .hero-inner { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(2.5rem, 5vw, 5rem); }
+.hero--split .hero-title { line-height: 0.98; margin-bottom: var(--space-5); overflow: visible; }
+.hero--split .hero-kicker { margin-bottom: var(--space-5); }
+.hero--split .hero-desc { font-size: 1.05rem; max-width: 50ch; margin-bottom: var(--space-6); }
+.hero-meta--inline {
+  display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-7); padding-top: var(--space-5);
+}
+.hero-meta--inline div { flex-direction: column; justify-content: flex-start; gap: var(--space-1); }
+.hero-visual { margin: 0; }
+.hero-visual-link {
+  display: block; overflow: hidden;
+  border: 1px solid var(--color-border); border-radius: var(--radius);
+  background: var(--color-surface);
+}
+.hero-visual img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; }
+.hero-visual figcaption { margin-top: var(--space-3); font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); }
+.hero-visual figcaption a { color: var(--color-text); }
+
+/* Proyectos: grilla uniforme (reemplaza al masonry) */
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.project-card { display: flex; flex-direction: column; margin: 0; }
+.project-card img { aspect-ratio: 16/10; }
+.project-card .project-body { display: flex; flex-direction: column; flex: 1; }
+.project-card .project-body p { flex: 1; }
+.project-card .project-links { margin-top: var(--space-4); }
+
+/* Servicios compactos en la home: 4 columnas, tarjetas bajas */
+.services-grid--compact { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.services-grid--compact .service-card { min-height: 0; padding: var(--space-6) var(--space-5); border-radius: var(--radius-sm); }
+.services-grid--compact .service-card h3 { font-size: 1.05rem; margin-bottom: var(--space-2); }
+.services-grid--compact .service-card p { font-size: 0.9rem; }
+.services-grid--compact .service-number { position: static; display: block; margin-bottom: var(--space-4); }
+
+/* Servicios con detalle (/servicios/): 3 columnas; si sobra uno, ocupa la fila entera */
+.services-grid--detailed { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+.services-grid--detailed .service-card { border-radius: var(--radius-sm); min-height: 0; }
+.services-grid--detailed > :last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+
+/* Proceso: más aire */
+.process-grid { gap: var(--space-6); }
+.process-step { padding: var(--space-6); }
+
+/* Testimonios + preguntas, lado a lado */
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+.duo-title { font-size: var(--text-sm); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-5); }
+.duo .faq-list { max-width: none; }
+
+@media (max-width: 1100px) {
+  .services-grid--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .services-grid--detailed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .services-grid--detailed > :last-child:nth-child(3n + 1) { grid-column: auto; }
+  .services-grid--detailed > :last-child:nth-child(2n + 1) { grid-column: 1 / -1; }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .hero--split .hero-inner { grid-template-columns: 1fr; }
+  .duo { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .services-grid--compact, .services-grid--detailed, .project-grid { grid-template-columns: 1fr; }
+  .services-grid--compact > *, .services-grid--detailed > * { grid-column: auto !important; }
+  .hero-meta--inline { gap: var(--space-3) var(--space-5); }
+}
+@media (max-width: 860px) {
+  /* En móvil la captura del hero repetía el primer proyecto justo debajo */
+  .hero-visual { display: none; }
+}
+@media (max-width: 640px) {
+  .services-grid--compact { gap: var(--space-3); }
+  .services-grid--compact .service-card {
+    display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-4); align-items: start;
+    padding: var(--space-5);
+  }
+  .services-grid--compact .service-number { display: none; }
+  .services-grid--compact .service-icon { grid-row: span 2; margin: 0.15rem 0 0; }
+  .services-grid--compact .service-card h3 { margin-top: 0; }
+  .process-grid { gap: var(--space-4); }
+  .process-step { padding: var(--space-5); }
+  .hero-meta--inline { margin-top: var(--space-6); }
+}

@@ -25,7 +25,7 @@ export default function ProyectosPage() {
       <section className="section section--tight" aria-label="Lista de proyectos">
         <div className="section-inner">
           {projects.length ? (
-            <div className="masonry">
+            <div className="project-grid">
               {projects.map((p) => (
                 <ProjectCard key={p.slug} project={p} />
               ))}

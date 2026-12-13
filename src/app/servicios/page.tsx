@@ -29,7 +29,7 @@ export default function ServiciosPage() {
       <section className="section section--tight" aria-label="Lista de servicios">
         <div className="section-inner">
           {services.length ? (
-            <div className="services-grid">
+            <div className="services-grid services-grid--detailed">
               {services.map((s) => (
                 <ServiceCard key={s.number} service={s} detailed />
               ))}

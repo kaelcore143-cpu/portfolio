@@ -37,9 +37,9 @@ export function ServiceCard({ service: s, detailed = false }: { service: Service
 /** Tarjeta de proyecto (masonry). Enlaza a la página del caso. */
 export function ProjectCard({ project: p }: { project: Project }) {
   return (
-    <article className="masonry-item reveal">
+    <article className="masonry-item project-card reveal">
       <Link href={`/proyectos/${p.slug}/`} className="masonry-media" tabIndex={-1} aria-hidden="true">
-        <ProjectImage src={p.image} alt={p.alt} aspect={p.aspect} />
+        <ProjectImage src={p.image} alt={p.alt} aspect="16/10" />
       </Link>
       <div className="project-body">
         <div className="project-meta">
