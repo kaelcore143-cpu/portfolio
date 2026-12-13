@@ -1,39 +1,74 @@
 # KAEL CORE® — Portfolio
 
-Sitio personal de **Kael Core** — *desarrollo web freelance*.
+Sitio personal y comercial de **Kael Core**: *desarrollo web freelance*.
 Identidad: **Industrial Cyber Brutalism** · Concepto: **NOT EQUAL** · Símbolo: **≠**.
 
-## Estructura
+> Sitio multipágina en Next.js publicado desde `main` con GitHub Actions.
+> El sitio estático anterior (`index.html` + `config.js` + `main.js`) se retiró en la Fase 7;
+> queda en el historial de git. Imágenes sueltas que no usa el sitio: `brand/legacy/`.
 
-| Archivo | Qué contiene |
+## Stack
+
+- **Next.js (App Router) + TypeScript estricto + Tailwind CSS v4.**
+- **Export estático** (`output: "export"`) a `out/`, publicado en **GitHub Pages** con el dominio `kaelcore143.com` (`public/CNAME`).
+- Sin CDNs: tipografías autoalojadas con `next/font/local` (Space Grotesk, Inter, IBM Plex Mono; licencia OFL) e iconos SVG con `react-icons`.
+
+## Comandos
+
+```bash
+npm install         # primera vez
+npm run dev         # http://localhost:3000
+npm run lint
+npm run typecheck
+npm run build       # genera out/ (HTML estático listo para Pages)
+```
+
+Para revisar el build tal cual se publica: `npx serve out` (o `python -m http.server -d out 8123`).
+
+## Rutas
+
+| Ruta | Contenido |
 |---|---|
-| `index.html` | Esqueleto semántico y contenido inicial indexable |
-| `styles.css` | Diseño: tokens, paleta, tipografía, secciones, responsive |
-| `config.js` | **✏️ Todo el contenido editable**: marcas, oferta, servicios, proceso, FAQ, proyectos, testimonios y contacto |
-| `main.js` | Renderiza `config.js` + menú, carrusel, progreso y reveal |
-| `ascii-lava.js` | Fondo ASCII animado del hero (canvas, sin dependencias) |
-| `assets/` | Logo en SVG, variantes accesibles, favicon e imagen OG |
-| `brand/` | Plantillas SVG de Instagram, exportadores y guiones comerciales |
-| `captures/`, `game-*.png`, `project-placeholder.svg` | Capturas WebP de proyectos y recursos visuales |
+| `/` | Hero ASCII, servicios, manifiesto, proyectos, proceso, resumen de paquetes, FAQ, testimonios. Anchors: `#services`, `#projects`, `#process`, `#offer`, `#faq`, `#testimonials` |
+| `/servicios/` | Los 7 servicios con entregables y botón "Cotizar" por WhatsApp |
+| `/proyectos/` | Listado de proyectos |
+| `/proyectos/[slug]/` | Caso de cada proyecto (se genera uno por proyecto de `projects.ts`) |
+| `/paquetes/` | 4 paquetes, tabla comparativa, nota de precios y FAQ de pagos |
+| `/contacto/` | WhatsApp, Instagram y proceso |
+| `/sitemap.xml` | Generado en el build desde `src/app/sitemap.ts` |
 
 ## Editar el contenido
 
-Abre `config.js`. No hace falta tocar HTML ni JS.
+Todo el contenido vive en **`src/content/`** (TypeScript tipado: si falta un campo obligatorio, el build falla en vez de publicar una página rota).
 
-- `brand` — nombre, titular, descripción, manifiesto y principios.
-- `nav` — enlaces del menú.
-- `contact` — WhatsApp, Instagram y mensajes prellenados por origen.
-- `commitments` — compromisos en vez de cifras no verificadas.
-- `services` — tarjetas con `number`, `icon`, `title`, `description` y `deliverables`.
-- `offer` — paquete, precio, notas, features y CTA.
-- `process` — pasos de contratación.
-- `faq` — preguntas y respuestas.
-- `projects` — proyectos del masonry (`title`, `image`, `tags`, `link`, `aspect`).
-- `testimonials` — **solo testimonios autorizados** (`quote`, `author`, `role`).
+| Archivo | Qué contiene |
+|---|---|
+| `site.ts` | Marca, menú, contacto y mensajes de WhatsApp por origen, compromisos, cinta, proceso, FAQ y testimonios |
+| `services.ts` | Servicios (`number`, `icon`, `title`, `description`, `deliverables`) |
+| `offers.ts` | Paquetes, nota de precios (`priceNote`) y filas de la tabla comparativa (`comparisonRows`) |
+| `projects.ts` | Proyectos (`slug`, `image`, `tags`, `link`…) |
+| `types.ts` | Tipos de todo lo anterior |
+
+- **Testimonios:** solo autorizados por escrito. No se publican cifras ni métricas inventadas.
+- **Iconos de servicios:** usa las claves de `src/components/Icon.tsx` (`fa-code`, `fa-gamepad`…). Para uno nuevo, agrégalo allí.
+- **WhatsApp:** el número está en `contact.whatsapp`. Si se deja vacío, todos los botones quedan deshabilitados con `aria-disabled`.
+
+### Paquetes y precios
+
+Los precios son **aproximados** y se muestran siempre como "Desde · aprox." con `≈`. Para cambiar uno, edita `price` (texto mostrado) y `priceValue` (solo dígitos, se usa en el JSON-LD) en `src/content/offers.ts`.
+
+| Paquete | Precio aprox. |
+|---|---:|
+| Emprendedor | $350.000 COP |
+| Impulso (recomendado) | $500.000 COP |
+| Catálogo | $850.000 COP |
+| Web Completa | $1.200.000 COP |
+
+**Dominio y hosting:** todos los paquetes incluyen **hosting** y el **dominio gestionado el primer año**. La renovación anual del dominio (aprox. USD 12–15) queda a cargo del cliente. No volver al texto antiguo de "dominio y hosting aparte".
+
+En los datos estructurados los precios se publican como `PriceSpecification.minPrice` (precio "desde"), nunca como precio cerrado.
 
 ### Proyectos publicados
-
-El portafolio muestra cinco proyectos desde `config.js`. Las tarjetas estáticas de `index.html` deben mantenerse alineadas para que el contenido siga visible sin JavaScript.
 
 | Proyecto | Tipo | Enlace |
 |---|---|---|
@@ -43,82 +78,52 @@ El portafolio muestra cinco proyectos desde `config.js`. Las tarjetas estáticas
 | Polarlux Detailing | Landing page de polarizado y PPF en Medellín | [POLARLUX_DETAILING](https://kaelcore143-cpu.github.io/POLARLUX_DETAILING/) |
 | Polarisound | Landing page de polarizado para autos y hogares en Medellín | [Polarisound](https://kaelcore143-cpu.github.io/Polarisound/) |
 
-Las capturas viven en `captures/` en WebP de 1280×800. Al reemplazar una imagen, conserva el nombre y sube el sufijo `?v=` en `config.js` e `index.html` para invalidar la caché.
+Las capturas viven en `public/captures/` en WebP de 1280×800. Al reemplazar una, conserva el nombre y sube el sufijo `?v=` en `projects.ts` (único lugar donde se referencian). Las rutas se escriben sin barra inicial (`captures/x.webp`); `src/lib/asset.ts` las normaliza para que funcionen en páginas anidadas. Si una captura no carga, se muestra `public/project-placeholder.svg`.
 
-### Precio del paquete
+## Estructura del código
 
-```js
-offer: {
-  badge: "PAQUETE",
-  title: "Pack 2 Landing Pages",
-  price: "$600.000",
-  currency: "COP",
-  note: "Diseño a medida · responsive · WhatsApp · SEO básico. Dominio y hosting aparte.",
-  features: [ "...", "..." ],
-  ctaLabel: "Quiero el Pack 2 Landing Pages",
-},
+```text
+src/
+  app/            # rutas, layout, globals.css, fuentes, sitemap
+  components/     # Header, Footer, tarjetas, tabla, carrusel, animación ASCII…
+  content/        # contenido editable (ver arriba)
+  lib/            # whatsapp, rutas de assets, SEO/JSON-LD
+public/           # assets, capturas, CNAME, robots.txt
 ```
 
-Dominio, hosting y mantenimiento se presentan como conceptos separados en la FAQ; no se incluyen en el precio del paquete.
+## Diseño
 
-## Logo y assets de marca
-
-El símbolo es un `≠` con trazo rojo profundo `#A51F28` sobre fondo claro.
-
-- `assets/logo-kael-core.svg` — rojo profundo, solo sobre fondos claros.
-- `assets/logo-kael-core-light.svg` — crema `#F2F0EA`, para fondos oscuros como la navbar.
-- `assets/logo-kael-core-red-on-dark.svg` — rojo accesible `#FF5A55`, alternativa sobre fondo oscuro.
-- `assets/favicon.svg`, `assets/favicon-32.png`, `assets/favicon-192.png`, `assets/apple-touch-icon.png`.
-- `assets/og-image.png` — tarjeta social de 1200×630.
-- `assets/ig-profile.png` — imagen cuadrada de 320×320 para Instagram.
-
-Para regenerar los PNG:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File brand\export-assets.ps1
-```
-
-## Instagram
-
-- `brand/CALENDARIO-INSTAGRAM.md`: perfil, biografía, 12 piezas y destacadas.
-- `brand/GUIONES-COMERCIALES.md`: 6 guiones de WhatsApp con placeholders.
-- `brand/ig-*.svg`: 6 plantillas editables (feed 4:5, cuadrado, reels e historias).
-- `brand/export-ig.html`: abre en local y descarga cada plantilla como PNG.
-
-El handle confirmado es `@kaelcore143`. No se publican cifras ni testimonios sin autorización escrita.
-
-## Hero
-
-El fondo es una lámpara de lava ASCII dibujada en canvas con caracteres `.:-=+*#%@` en verde `#B8F23B`, bajo un velo oscuro que mantiene legibles el titular y los labels. Se pausa fuera de pantalla y con la pestaña oculta; con `prefers-reduced-motion` sigue animando al 45% de velocidad porque el movimiento es parte del diseño solicitado.
-
-El tamaño del titular se controla con `--text-hero` en `:root` de `styles.css`.
-
-## Diseño y estados
-
-- **Tokens**: colores, tipografías, espaciados, bordes y movimiento en `:root` de `styles.css`.
-- **Contraste**: `#A51F28` se usa solo sobre fondos claros (6,52:1); para texto sobre oscuro se usa `#FF5A55`.
-- **Carga**: el HTML ya trae el contenido real; `LOADING_DELAY = 0` y no hay skeletons.
-- **Sin datos**: las listas vacías muestran un estado “Sin contenido” cuando aplica.
-- **Errores**: cada sección está protegida; si falla el render, permanece el HTML estático.
-- **Enlaces**: si falta `contact.whatsapp`, los botones se deshabilitan con `aria-disabled`.
+- **Tokens** (color, tipografía, espaciado, movimiento) en `:root` de `src/app/globals.css`, portado de `styles.css`. También se exponen como utilidades de Tailwind (`bg-obsidian`, `text-brand-red-text`…).
+- **Contraste:** `#A51F28` solo sobre fondos claros (6,52:1); para texto sobre oscuro, `#FF5A55`.
+- **Hero:** lámpara de lava ASCII en canvas (`src/components/AsciiLava.tsx`), con caracteres `.:-=+*#%@` en verde `#B8F23B`. Se pausa fuera de pantalla y con la pestaña oculta. Con `prefers-reduced-motion` **sigue animando al 45%**: es intencional.
+- **Resiliencia** (equivalente al `guard()` anterior): los efectos visuales van dentro de `SafeBoundary`; si fallan, se ocultan solo ellos. Las animaciones de entrada (`.reveal`) solo ocultan contenido mientras `<html>` tenga `js-reveal`; sin JS todo queda visible.
 
 ## Accesibilidad
 
-- Skip link, navegación por teclado y cierre del menú con `Escape`.
-- Imágenes decorativas con `aria-hidden` y botones con nombres accesibles.
-- FAQ con `<details>` nativo.
-- Contraste AA en textos sobre fondo oscuro.
+- Skip link, navegación por teclado, menú móvil que se cierra con `Escape` o clic fuera.
+- Migas de pan en páginas internas, `aria-current` en el menú.
+- FAQ con `<details>` nativo; carrusel con flechas, puntos, teclado y swipe.
+- Tabla comparativa con encabezados de fila/columna y texto oculto "Incluido / No incluido".
 
-## Ver el sitio en local
+## SEO
 
-```bash
-python -m http.server 8123
-# abre http://localhost:8123
-```
+- Metadatos, Open Graph y Twitter por página (`src/lib/seo.ts` → `pageMetadata`).
+- JSON-LD: WebSite + Person + Service (todas las páginas), FAQPage (home), OfferCatalog (paquetes), BreadcrumbList y CreativeWork (proyectos).
+- `sitemap.xml` generado en el build; `public/robots.txt` lo referencia.
 
 ## Despliegue
 
-GitHub Pages con dominio personalizado (`CNAME` → `kaelcore143.com`). `robots.txt` referencia `sitemap.xml`.
+`.github/workflows/deploy.yml`:
 
-- GitHub Pages: https://kaelcore143-cpu.github.io/portfolio/
+- En cada push o PR: `npm ci` → lint → typecheck → build.
+- En push a `main`: además publica `out/` en GitHub Pages.
+
+GitHub Pages está configurado con *Source: GitHub Actions*. El dominio personalizado se define en *Settings → Pages → Custom domain* (`kaelcore143.com`, con HTTPS forzado); `public/CNAME` queda como respaldo.
+
 - Dominio: https://kaelcore143.com/
+
+## Logo, assets e Instagram
+
+- `public/assets/logo-kael-core*.svg` — variantes del logo (rojo profundo sobre claro, crema sobre oscuro, `#FF5A55` sobre oscuro); favicons, `og-image.png` (1200×630) e `ig-profile.png`.
+- Regenerar PNG: `powershell -NoProfile -ExecutionPolicy Bypass -File brand\export-assets.ps1` (escribe en `public/assets/`).
+- `brand/`: plantillas SVG de Instagram, calendario y guiones comerciales. El handle es `@kaelcore143`.

@@ -1,0 +1,15 @@
+# Dependencias y build
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Entorno
+.env*
+!.env.example
+
+# Sistema
+.DS_Store
+
+# Generado por Next
+next-env.d.ts

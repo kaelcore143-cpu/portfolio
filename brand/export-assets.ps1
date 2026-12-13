@@ -2,7 +2,7 @@
 Add-Type -AssemblyName System.Drawing
 
 $root = Split-Path -Parent $PSScriptRoot
-$out = Join-Path $root 'assets'
+$out = Join-Path $root 'public\assets'  # los assets viven en public/assets desde la migración a Next
 if (-not (Test-Path $out)) { New-Item -ItemType Directory -Path $out | Out-Null }
 
 $cream = [System.Drawing.Color]::FromArgb(242, 240, 234)
