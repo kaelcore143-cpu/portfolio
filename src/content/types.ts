@@ -65,6 +65,16 @@ export interface Pack {
   features: string[];
   ctaLabel: string;
   waMessage: string;
+  /** Paquete destacado ("Recomendado") en la página de paquetes. */
+  featured?: boolean;
+}
+
+/** Fila de la tabla comparativa de paquetes.
+    `values` va en el mismo orden que `packs`: true = incluido,
+    false = no incluido, texto = valor concreto. */
+export interface PackComparisonRow {
+  label: string;
+  values: (boolean | string)[];
 }
 
 export interface Project {

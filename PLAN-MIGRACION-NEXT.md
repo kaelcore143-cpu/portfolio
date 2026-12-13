@@ -89,7 +89,7 @@ Precios en COP, marcados como **aprox**. El usuario dijo: "coloca los que dijist
 
 ## 4) Plan completo por fases (con estado)
 
-### Fase 1 — Scaffold + base técnica + home portada  (**EN CURSO**)
+### Fase 1 — Scaffold + base técnica + home portada  (**HECHA** — ver §12)
 **Objetivo:** proyecto Next.js funcionando, export estático, tokens de diseño migrados, home renderizando con los anchors existentes.
 
 **Estado:** PARCIAL.
@@ -105,7 +105,7 @@ Precios en COP, marcados como **aprox**. El usuario dijo: "coloca los que dijist
 - [ ] Crear workflow de GitHub Actions (lint → typecheck → build → upload/deploy Pages). **No existe `.github/` todavía.**
 - [ ] Verificar `npm run lint`, `npm run typecheck`, `npm run build` (export a `out/`).
 
-### Fase 2 — Contenido tipado + páginas internas  (**NO INICIADA, pero contenido base ya creado**)
+### Fase 2 — Contenido tipado + páginas internas  (**HECHA** — ver §12)
 **Objetivo:** `config.js` migrado a módulos TS tipados; páginas `/servicios`, `/proyectos`, `/proyectos/[slug]`, `/contacto`; sin CDNs.
 
 **Estado:** PARCIAL (adelantado el modelo de contenido; faltan páginas/componentes).
@@ -123,7 +123,7 @@ Precios en COP, marcados como **aprox**. El usuario dijo: "coloca los que dijist
 - [ ] Reemplazar Google Fonts por `next/font` (Space Grotesk, Inter, IBM Plex Mono).
 - [ ] Componentes UI base (Header/Nav, Footer, SectionHeading, ProjectCard, ServiceCard, PackCard, WhatsApp CTA, etc.).
 
-### Fase 3 — Paquetes + precios + copy dominio/hosting  (**NO INICIADA**)
+### Fase 3 — Paquetes + precios + copy dominio/hosting  (**HECHA** — ver §12)
 **Objetivo:** página `/paquetes` con 4 combos, tabla comparativa, precios "aprox" visibles, y copy de dominio/hosting coherente.
 
 **Estado:** PARCIAL (datos listos; falta UI/página y updates de docs/JSON-LD).
@@ -308,3 +308,39 @@ Se considera completado el pedido actual cuando:
 5. Precios mostrados como aproximados; dominio/hosting copy actualizado (FAQ/README/JSON-LD).
 6. Sin CDNs de Font Awesome/Google Fonts.
 7. El agente se detiene y reporta (no inicia Fase 4).
+
+---
+
+## 12) Estado tras la sesión de Claude (2026-12-12) — Fases 1–3 completadas
+
+Verificado: `npm run lint`, `npm run typecheck` y `npm run build` en verde desde cero; 13 páginas exportadas a `out/`
+(incluye `/`, `/servicios/`, `/proyectos/`, 5 × `/proyectos/[slug]/`, `/paquetes/`, `/contacto/`, `404`, `sitemap.xml`).
+Revisión visual en 1440 px y 390 px sin errores de consola. Sin CDNs (cero referencias a Google Fonts / Font Awesome).
+
+### Qué se hizo
+- `src/app/globals.css`: `styles.css` portado (tokens, componentes, responsive, motion) + `@theme` de Tailwind v4 con los colores de marca + estilos de las piezas nuevas.
+- Fuentes con `next/font/local` (archivos OFL de Fontsource en `src/app/fonts/`, con subconjunto latin-ext para la "ō"). Se eligió local en vez de `next/font/google` para que el build no dependa de la red.
+- `layout.tsx`: metadata/OG/Twitter/robots/iconos, `lang="es"`, JSON-LD base (WebSite, Person, 7 Service).
+- Home con todos los anchors (`#services`, `#projects`, `#process`, `#offer`, `#faq`, `#testimonials`) y numeración de secciones corregida y consecutiva (001–008).
+- Componentes cliente: `AsciiLava` (45% con reduced-motion, se detiene en silencio si falla), `SiteHeader` (menú móvil), `PageEffects` (progreso + reveal), `TestimonialsCarousel`, `ProjectImage` (respaldo al placeholder). `SafeBoundary` reemplaza a `guard()`.
+- Reveal resiliente: solo oculta contenido si `<html>` tiene `js-reveal` (script mínimo en `<head>`, que se retira a los 3 s si React no montó).
+- Páginas `/servicios/`, `/proyectos/`, `/proyectos/[slug]/` (`generateStaticParams` + `dynamicParams = false`), `/contacto/`, `/paquetes/`, `not-found`.
+- `/paquetes/`: 4 tarjetas ("Desde · aprox." + `≈`), Impulso como recomendado, tabla comparativa (`comparisonRows` en `offers.ts`), `priceNote`, FAQ de precios/pagos.
+- JSON-LD: OfferCatalog con `PriceSpecification.minPrice` (precio "desde", no cerrado), FAQPage, BreadcrumbList, CreativeWork.
+- `src/app/sitemap.ts` reemplaza a `public/sitemap.xml` (incluye todas las rutas).
+- `.github/workflows/deploy.yml`: CI en todo push/PR; deploy a Pages solo en push a `main`.
+- `eslint.config.mjs`: ignora los archivos legacy de la raíz (si no, el lint fallaba por `config.js`).
+- README reescrito para el nuevo flujo. `public/.nojekyll` agregado.
+
+### Cambios menores respecto del sitio viejo (a propósito)
+- Varios bordes del CSS viejo estaban escritos como `border: var(--color-border-soft)` (solo color) y no se pintaban; ahora son `1px solid` (separadores de FAQ, compromisos, tarjetas de proyecto).
+- El menú móvil desplegado tenía fondo transparente; ahora es opaco.
+- Las tarjetas de proyecto enlazan a su página de caso y además al sitio en vivo.
+
+### Pendiente de decisión del usuario
+- Tabla comparativa: dos filas son supuestos (marcados con "(supuesto)" en `offers.ts`): que Catálogo y Web Completa también incluyen "enlaces a todas tus redes", y que Web Completa incluye "testimonios o galería".
+- Diferenciación Emprendedor vs Impulso (+$150.000 solo por enlaces a redes y una sección de testimonios/galería).
+- `AGENTS.md` sigue describiendo el sitio estático; se actualiza en la Fase 7 según el plan.
+- Nada está commiteado: entregado como parche/zip para que el usuario revise y haga el commit.
+
+### Siguiente: Fase 4 (mascota) — NO iniciada, a la espera de instrucción.

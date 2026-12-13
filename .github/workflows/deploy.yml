@@ -1,0 +1,59 @@
+# CI + despliegue a GitHub Pages (export estático de Next.js).
+#
+# · En cualquier push o PR: lint → typecheck → build.
+# · Solo en push a `main`: además publica out/ en GitHub Pages.
+#
+# IMPORTANTE (Fase 7, corte): antes de hacer merge a main, en GitHub
+# Settings → Pages → Build and deployment → Source, elegir "GitHub Actions".
+# Mientras Pages siga en "Deploy from a branch", main sigue sirviendo
+# el sitio estático viejo y el job `deploy` fallará.
+name: CI y despliegue
+
+on:
+  push:
+    branches: [main, next-portfolio]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+
+      - name: Subir artefacto de Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

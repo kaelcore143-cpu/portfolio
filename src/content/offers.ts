@@ -1,4 +1,4 @@
-import type { Pack } from "./types";
+import type { Pack, PackComparisonRow } from "./types";
 
 /* Los precios son VALORES INICIALES APROXIMADOS en COP.
    Escalan según complejidad (secciones, idiomas, integraciones…).
@@ -43,6 +43,7 @@ export const packs: Pack[] = [
       "2 rondas de ajustes",
     ],
     ctaLabel: "Quiero Impulso",
+    featured: true,
     waMessage: "Hola, me interesa el paquete Impulso. ¿Me pasas detalles, plazo y precio final?",
   },
   {
@@ -90,3 +91,25 @@ export const packs: Pack[] = [
 /** Nota de escalado mostrada bajo la tabla comparativa. */
 export const priceNote =
   "Precios aproximados en COP. El valor final aumenta con la complejidad: secciones o páginas adicionales, segundo idioma, tienda en línea, integraciones (pagos, reservas) y textos o fotos profesionales.";
+
+/* Tabla comparativa de /paquetes/. Columnas en el orden de `packs`:
+   Emprendedor · Impulso · Catálogo · Web Completa.
+   REVISAR: las filas marcadas con "(supuesto)" no están escritas
+   explícitamente en las features de cada paquete; se asumió que los
+   paquetes superiores incluyen lo de los inferiores. Ajusta si no es así. */
+export const comparisonRows: PackComparisonRow[] = [
+  { label: "Páginas", values: ["1 landing", "1 landing", "Catálogo", "3 a 5"] },
+  { label: "Diseño a medida y responsive", values: [true, true, true, true] },
+  { label: "SEO on-page básico", values: [true, true, true, true] },
+  { label: "Botón de WhatsApp", values: [true, true, true, true] },
+  { label: "Dominio el primer año + hosting", values: [true, true, true, true] },
+  { label: "2 rondas de ajustes", values: [true, true, true, true] },
+  // (supuesto) Catálogo y Web Completa también enlazan las redes
+  { label: "Enlaces a todas tus redes", values: [false, true, true, true] },
+  // (supuesto) Web Completa lo cubre con "varias secciones a medida"
+  { label: "Testimonios o galería", values: [false, true, false, true] },
+  { label: "Catálogo con categorías y búsqueda", values: [false, false, true, false] },
+  { label: "Pedidos por WhatsApp y acceso por QR", values: [false, false, true, false] },
+  { label: "Arquitectura de contenidos", values: [false, false, false, true] },
+  { label: "Formulario de contacto", values: [false, false, false, true] },
+];
