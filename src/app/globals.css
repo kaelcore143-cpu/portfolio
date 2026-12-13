@@ -1184,3 +1184,59 @@ ul { list-style: none; }
 }
 /* En la banda gris de paquetes el borde gris del botón fantasma no se veía */
 .offer-band .btn-ghost { border-color: rgba(242, 240, 234, 0.35); }
+
+/* ============================================================
+   26. MODO BOCETO (temporal) — blanco, gris y negro
+   Mientras se reorganiza la distribución, el sitio se ve neutro:
+   sin rojo, sin verde, sin texturas ni animación ASCII.
+   Para volver a la estética Kael Core basta con borrar este bloque
+   (y revertir AsciiLava/logo en el mismo commit).
+   ============================================================ */
+:root {
+  --color-bg:           #FFFFFF;
+  --color-surface:      #F5F5F5;
+  --color-surface-2:    #EBEBEB;
+  --color-text:         #111111;
+  --color-text-muted:   #5F5F5F;
+  --color-primary:      #111111;
+  --color-primary-text: #111111;
+  --color-on-primary:   #FFFFFF;
+  --color-accent:       #6B6B6B;
+  --color-on-accent:    #FFFFFF;
+  --color-border:       #CFCFCF;
+  --color-border-soft:  #E4E4E4;
+  --shadow-sm: none;
+  --shadow-md: none;
+}
+html { background: #FFFFFF; }
+body { background: transparent; color: var(--color-text); }
+::selection { background: #111111; color: #FFFFFF; }
+
+.grain, .hero-ascii, .hero-veil, .hero::before, .hero::after,
+.page-hero::before, .split-right::before, .cta-band::before,
+.service-card::before { display: none !important; }
+
+.site-nav { background: rgba(255, 255, 255, 0.96); border-bottom: 1px solid var(--color-border); }
+.nav-links { background: #FFFFFF; }
+.nav-logo img { filter: invert(1) grayscale(1); }
+
+.hero { background: #FFFFFF; }
+.service-card { border-color: var(--color-border); background: #FFFFFF; }
+.service-card:hover { background: var(--color-surface); }
+.tag { color: var(--color-text-muted); border-color: var(--color-border); }
+.offer-band { background: var(--color-surface); background-image: none; }
+.offer-band .btn-ghost { border-color: var(--color-border); }
+.split-right { background: var(--color-surface-2); color: var(--color-text); }
+.cta-band { background: #111111; color: #FFFFFF; }
+.cta-band .section-title { color: #FFFFFF; }
+.cta-band p { color: #D0D0D0; }
+.cta-band .btn-primary { background: #FFFFFF; color: #111111; border-color: #FFFFFF; }
+.cta-band .btn-ghost { color: #FFFFFF; border-color: #8A8A8A; }
+.site-footer { background: #FFFFFF; color: var(--color-text-muted); border-top: 1px solid var(--color-border); }
+.wa-float { background: #111111; color: #FFFFFF; }
+.pack-card--featured { box-shadow: inset 0 3px 0 #111111; }
+.compare-table .is-featured { background: var(--color-surface); }
+.compare-no { color: #B5B5B5; }
+.compare-yes { color: #111111; }
+.marquee { background: #111111; color: #FFFFFF; }
+.marquee .symbol, .marquee-track span { color: #FFFFFF; }

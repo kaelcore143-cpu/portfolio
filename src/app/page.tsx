@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AsciiLava } from "@/components/AsciiLava";
+// import { AsciiLava } from "@/components/AsciiLava"; // MODO BOCETO
 import { ProjectCard, PackPrice, ServiceCard } from "@/components/cards";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
@@ -27,9 +27,10 @@ export default function HomePage() {
 
       {/* ══════════ HERO ══════════ */}
       <section id="hero" className="hero" aria-label="Presentación">
+        {/* MODO BOCETO: animación ASCII desactivada mientras se reorganiza la distribución.
         <SafeBoundary>
           <AsciiLava />
-        </SafeBoundary>
+        </SafeBoundary> */}
         <div className="hero-veil" aria-hidden="true" />
         <div className="hero-inner">
           <div className="hero-main">
