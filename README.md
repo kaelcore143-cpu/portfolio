@@ -3,10 +3,9 @@
 Sitio personal y comercial de **Kael Core**: *desarrollo web freelance*.
 Identidad: **Industrial Cyber Brutalism** · Concepto: **NOT EQUAL** · Símbolo: **≠**.
 
-> **Rama `next-portfolio`:** versión multipágina en Next.js (en desarrollo).
-> El sitio en producción sigue saliendo de `main` (estático) hasta el corte de la Fase 7.
-> Los archivos `index.html`, `styles.css`, `config.js`, `main.js` y `ascii-lava.js` de la raíz
-> pertenecen a esa versión y se eliminan en la Fase 7. No editarlos en esta rama.
+> Sitio multipágina en Next.js publicado desde `main` con GitHub Actions.
+> El sitio estático anterior (`index.html` + `config.js` + `main.js`) se retiró en la Fase 7;
+> queda en el historial de git. Imágenes sueltas que no usa el sitio: `brand/legacy/`.
 
 ## Stack
 
@@ -119,7 +118,7 @@ public/           # assets, capturas, CNAME, robots.txt
 - En cada push o PR: `npm ci` → lint → typecheck → build.
 - En push a `main`: además publica `out/` en GitHub Pages.
 
-**Antes del corte (Fase 7):** en GitHub, *Settings → Pages → Build and deployment → Source*, elegir **GitHub Actions**. Mientras siga en "Deploy from a branch", `main` sirve el sitio estático viejo.
+GitHub Pages está configurado con *Source: GitHub Actions*. El dominio personalizado se define en *Settings → Pages → Custom domain* (`kaelcore143.com`, con HTTPS forzado); `public/CNAME` queda como respaldo.
 
 - Dominio: https://kaelcore143.com/
 

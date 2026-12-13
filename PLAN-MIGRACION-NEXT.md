@@ -344,3 +344,14 @@ Revisión visual en 1440 px y 390 px sin errores de consola. Sin CDNs (cero refe
 - Nada está commiteado: entregado como parche/zip para que el usuario revise y haga el commit.
 
 ### Siguiente: Fase 4 (mascota) — NO iniciada, a la espera de instrucción.
+
+---
+
+## 13) Fase 7 — corte (preparado 2026-12-13)
+
+- Usuario ya cambió *Settings → Pages → Source* a **GitHub Actions**.
+- Eliminados de la raíz: `index.html`, `styles.css`, `config.js`, `main.js`, `ascii-lava.js` (quedan en el historial de git).
+- `game-crazy-intense.png`, `game-dinoruta.png`, `logo.png` movidos a `brand/legacy/` (no los usa el sitio; los de juegos sirven para la Fase 5).
+- `eslint.config.mjs` ya no ignora archivos legacy. `AGENTS.md` y `README.md` reescritos para Next.
+- Pendiente: merge `next-portfolio` → `main` (el workflow publica) y verificación en producción.
+- Fases 4 (mascota) y 5 (juegos) quedan para después del corte.

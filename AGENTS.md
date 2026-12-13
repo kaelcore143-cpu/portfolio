@@ -1,43 +1,53 @@
 # AGENTS.md
 
-Static single-page site (KAEL CORE® portfolio). No build, no dependencies, no lint, no tests — `npm test` fails by design and `package.json` is vestigial. Content and docs are written in **Spanish**; keep new text in Spanish to match.
+Portafolio de KAEL CORE® en **Next.js (App Router) + TypeScript estricto + Tailwind CSS v4**, exportado como HTML estático (`output: "export"`) y publicado en GitHub Pages (`kaelcore143.com`). El contenido y la documentación están en **español**: mantén los textos nuevos en español.
 
-## Run locally
+## Comandos
 
 ```bash
-python -m http.server 8123   # http://localhost:8123
+npm install
+npm run dev         # http://localhost:3000
+npm run lint
+npm run typecheck
+npm run build       # genera out/
 ```
 
-There is nothing to compile or bundle. Deployment is GitHub Pages (`CNAME` → `kaelcore143.com`); no CI workflows exist.
+Antes de entregar cualquier cambio deben pasar `lint`, `typecheck` y `build`. CI (`.github/workflows/deploy.yml`) ejecuta los tres en cada push/PR y publica en Pages solo en push a `main`. No hay tests.
 
-## Architecture (the parts that are easy to miss)
+## Arquitectura (lo que es fácil pasar por alto)
 
-- **`config.js` is the single source of editable content** (brand, nav, offer, services, process, FAQ, projects, testimonials, contact). Edit content there, not in `index.html`.
-- **`index.html` carries real static content too** — it must stay in sync with `config.js` so the page remains complete and indexable without JavaScript. In particular the five project cards are duplicated: changing a project in `config.js` requires the matching static card update in `index.html`.
-- **Scripts are classic non-module scripts** loaded in order: `config.js` (global `const CONFIG`) → `main.js` → `ascii-lava.js`. Don't introduce `import`/`export` or `type="module"`.
-- **Every render in `main.js` is wrapped in `guard()`**: on error the static HTML stays visible and nothing is shown to the visitor. Preserve this pattern — never let a render failure blank a section.
-- `ascii-lava.js` is a dependency-free canvas animation for the hero background. `LOADING_DELAY = 0` and no skeletons on purpose; don't add loading states.
+- **El contenido editable vive en `src/content/*.ts`** (tipado en `types.ts`): marca, menú, contacto y mensajes de WhatsApp, servicios, paquetes y tabla comparativa, proceso, FAQ, proyectos y testimonios. No escribir textos de contenido directamente en los componentes.
+- **Export estático:** nada de API routes, middleware, Server Actions, `headers()`/`cookies()` ni imágenes optimizadas por servidor (`images.unoptimized`). Las rutas dinámicas necesitan `generateStaticParams` y `dynamicParams = false`. `trailingSlash: true`: los enlaces internos terminan en `/`.
+- **Rutas de assets:** el contenido guarda rutas relativas (`captures/x.webp?v=…`). Pásalas siempre por `asset()` de `src/lib/asset.ts`; sin la barra inicial se rompen en páginas anidadas.
+- **Resiliencia (antes `guard()`):** los componentes visuales de cliente van dentro de `SafeBoundary`; si fallan, desaparecen solo ellos. `AsciiLava` atrapa sus propios errores dentro del bucle de animación. Las animaciones `.reveal` solo ocultan contenido mientras `<html>` tenga `js-reveal` (ver `src/lib/reveal-boot.ts`): sin JS todo debe seguir visible. No añadir estados de carga ni skeletons.
+- **Sin CDNs:** fuentes autoalojadas con `next/font/local` en `src/app/fonts/` (OFL) e iconos SVG con `react-icons` mapeados en `src/components/Icon.tsx`. No volver a Google Fonts ni Font Awesome.
+- **SEO:** metadatos por página con `pageMetadata()` de `src/lib/seo.ts` (repite Open Graph completo porque Next lo combina de forma superficial). JSON-LD en `src/lib/seo.ts`. El sitemap se genera desde `src/app/sitemap.ts`: si agregas una ruta, agrégala ahí.
 
-## Cache busting (required when replacing assets)
+## Reglas de negocio
 
-Asset URLs carry a `?v=YYYYMMDDx` token (e.g. `?v=20261130d`) in **both** `index.html` and `config.js`. When you replace any image/CSS/JS, bump the token in **both files**, in the same commit.
+- **Precios aproximados:** se muestran siempre como "Desde · aprox." con `≈`. En JSON-LD van como `PriceSpecification.minPrice`, nunca como precio cerrado. Cambiar `price` y `priceValue` juntos en `offers.ts`.
+- **Dominio y hosting:** todos los paquetes incluyen hosting y el dominio gestionado el primer año; la renovación desde el segundo año la paga el cliente. No volver a "dominio y hosting aparte".
+- **Testimonios, cifras y métricas:** solo con autorización escrita. No inventar.
+- Si falta `contact.whatsapp`, los botones quedan con `aria-disabled` (lo hace `src/lib/whatsapp.ts`).
 
-## Design constraints (verified in README/code)
+## Caché de imágenes
 
-- Tokens, colors, typography live in `:root` of `styles.css`; hero headline size is `--text-hero`.
-- Contrast rule: `#A51F28` only on light backgrounds; use `#FF5A55` for text on dark backgrounds.
-- The hero animation runs at 45% speed even under `prefers-reduced-motion` — intentional, motion is part of the design brief. Don't "fix" it to full stop.
-- Empty lists show a "Sin contenido" state; buttons without `contact.whatsapp` get `aria-disabled`.
+Las capturas llevan `?v=YYYYMMDDx` solo en `src/content/projects.ts`. Al reemplazar una imagen, conserva el nombre de archivo y sube el token.
 
-## Brand assets
+## Diseño
 
-- Logo variants in `assets/` (deep red on light, cream `#F2F0EA` on dark navbar, `#FF5A55` red-on-dark).
-- Regenerating PNGs requires PowerShell (documented in README): `powershell -NoProfile -ExecutionPolicy Bypass -File brand/export-assets.ps1`.
-- Project screenshots are WebP 1280×800 in `captures/`; keep the filename when replacing.
-- No figures, metrics, or testimonials may be published without written authorization.
+- Tokens en `:root` de `src/app/globals.css` (portado del `styles.css` original); colores también expuestos como utilidades de Tailwind en `@theme`.
+- Contraste: `#A51F28` solo sobre fondos claros; texto sobre oscuro con `#FF5A55`.
+- El hero ASCII anima al 45% de velocidad incluso con `prefers-reduced-motion`: es intencional, no "arreglarlo" a parada total.
 
-## Other docs
+## Assets de marca
 
-- `README.md` — full content-editing guide (authoritative for structure).
-- `PLAN-KAEL-CORE.md`, `AUDITORIA-SEO.md` — historical planning/audit records, not instructions.
-- `brand/` — Instagram templates and commercial scripts (marketing material, separate from the site).
+- Logos, favicons y OG en `public/assets/`; capturas WebP 1280×800 en `public/captures/`.
+- Regenerar PNG (PowerShell): `powershell -NoProfile -ExecutionPolicy Bypass -File brand/export-assets.ps1` (escribe en `public/assets/`).
+- `brand/`: plantillas de Instagram y guiones comerciales (material de marketing, fuera del sitio). `brand/legacy/`: imágenes sueltas del sitio anterior (incluye capturas de juegos para la futura Fase 5).
+
+## Otros documentos
+
+- `README.md`: guía de edición (fuente de verdad para la estructura).
+- `PLAN-MIGRACION-NEXT.md`: plan y estado de la migración.
+- `PLAN-KAEL-CORE.md`, `AUDITORIA-SEO.md`: registros históricos, no instrucciones.

@@ -8,10 +8,6 @@ export default tseslint.config(
       "node_modules/**",
       "public/**",
       "next-env.d.ts",
-      // Sitio estático anterior (rama main): se elimina en la Fase 7.
-      "config.js",
-      "main.js",
-      "ascii-lava.js",
       "brand/**",
     ],
   },
