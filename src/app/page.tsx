@@ -6,7 +6,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { SafeBoundary } from "@/components/SafeBoundary";
 import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
 import { CtaBand, EmptyState, FaqList, Marquee, ProcessGrid, SectionHeading } from "@/components/ui";
-import { ProjectImage } from "@/components/ProjectImage";
 import { WaLink } from "@/components/WaLink";
 import { packs } from "@/content/offers";
 import { projects } from "@/content/projects";
@@ -18,9 +17,8 @@ import { faqJsonLd } from "@/lib/seo";
 const HOME_FAQ = ["¿Cuánto cuesta una landing page?", "¿Cuánto tarda la entrega?", "¿Necesito dominio y hosting?"];
 const homeFaq = faq.filter((f) => HOME_FAQ.includes(f.q));
 
-// Proyectos destacados en la home (los primeros de projects.ts) y captura del hero.
+// Proyectos destacados en la home (los primeros de projects.ts).
 const featuredProjects = projects.slice(0, 3);
-const heroProject = projects[0];
 
 const heroMeta = [
   { label: "Base", value: "Colombia · Remoto" },
@@ -34,7 +32,7 @@ export default function HomePage() {
       <JsonLd data={faqJsonLd()} />
 
       {/* ══════════ 001 · HERO ══════════ */}
-      <section id="hero" className="hero hero--split" aria-label="Presentación">
+      <section id="hero" className="hero hero--center" aria-label="Presentación">
         {/* MODO BOCETO: animación ASCII desactivada mientras se reorganiza la distribución.
         <SafeBoundary>
           <AsciiLava />
@@ -68,16 +66,6 @@ export default function HomePage() {
               ))}
             </dl>
           </div>
-          {heroProject ? (
-            <figure className="hero-visual">
-              <Link href={`/proyectos/${heroProject.slug}/`} className="hero-visual-link">
-                <ProjectImage src={heroProject.image} alt={heroProject.alt} eager />
-              </Link>
-              <figcaption className="mono">
-                Proyecto reciente · <Link href={`/proyectos/${heroProject.slug}/`}>{heroProject.title}</Link>
-              </figcaption>
-            </figure>
-          ) : null}
         </div>
       </section>
 
@@ -121,8 +109,10 @@ export default function HomePage() {
               {services.map((s) => (
                 <li key={s.number}>
                   <Link href={`/servicios/#servicio-${s.number}`} className="service-mini">
-                    <Icon name={s.icon} />
-                    <span>{s.title}</span>
+                    <span className="service-mini-icon">
+                      <Icon name={s.icon} />
+                    </span>
+                    <span className="service-mini-label">{s.title}</span>
                   </Link>
                 </li>
               ))}
