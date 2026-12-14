@@ -105,7 +105,7 @@ export function packsJsonLd() {
       "@type": "Offer",
       name: `Paquete ${p.name}`,
       description: `${p.tagline} Precio aproximado desde ${p.price} ${p.currency}; el valor final depende de la complejidad. Incluye dominio gestionado el primer año y hosting.`,
-      url: `${SITE_URL}/paquetes/#${p.id}`,
+      url: `${SITE_URL}/paquetes/${p.id}/`,
       seller: { "@id": PERSON_ID },
       priceSpecification: {
         "@type": "PriceSpecification",

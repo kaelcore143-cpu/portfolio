@@ -22,6 +22,7 @@ export const packs: Pack[] = [
       "Dominio el primer año + hosting",
       "2 rondas de ajustes",
     ],
+    highlights: ["1 página (landing única)", "SEO on-page básico", "Botón de WhatsApp"],
     ctaLabel: "Quiero Emprendedor",
     waMessage: "Hola, me interesa el paquete Emprendedor. ¿Me pasas detalles, plazo y precio final?",
   },
@@ -42,6 +43,7 @@ export const packs: Pack[] = [
       "Dominio el primer año + hosting",
       "2 rondas de ajustes",
     ],
+    highlights: ["Todo lo de Emprendedor", "Enlaces a todas tus redes", "Testimonios o galería"],
     ctaLabel: "Quiero Impulso",
     featured: true,
     waMessage: "Hola, me interesa el paquete Impulso. ¿Me pasas detalles, plazo y precio final?",
@@ -63,6 +65,7 @@ export const packs: Pack[] = [
       "Dominio el primer año + hosting",
       "2 rondas de ajustes",
     ],
+    highlights: ["Catálogo con categorías", "Búsqueda simple y acceso por QR", "Pedidos por WhatsApp"],
     ctaLabel: "Quiero Catálogo",
     waMessage: "Hola, me interesa el paquete Catálogo. ¿Me pasas detalles, plazo y precio final?",
   },
@@ -83,10 +86,23 @@ export const packs: Pack[] = [
       "Dominio el primer año + hosting",
       "2 rondas de ajustes",
     ],
+    highlights: ["3 a 5 páginas", "Arquitectura de contenidos", "Formulario o WhatsApp"],
     ctaLabel: "Quiero Web Completa",
     waMessage: "Hola, me interesa el paquete Web Completa. ¿Me pasas detalles, plazo y precio final?",
   },
 ];
+
+/** Lo que incluyen todos los paquetes (franja bajo las tarjetas). */
+export const packIncludesAll = [
+  "Dominio el primer año",
+  "Hosting",
+  "Diseño responsive",
+  "2 rondas de ajustes",
+];
+
+export function getPack(id: string): Pack | undefined {
+  return packs.find((p) => p.id === id);
+}
 
 /** Nota de escalado mostrada bajo la tabla comparativa. */
 export const priceNote =

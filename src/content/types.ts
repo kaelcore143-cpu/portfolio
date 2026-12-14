@@ -63,10 +63,15 @@ export interface Pack {
   tagline: string;
   idealFor: string;
   features: string[];
+  /** 2–3 puntos clave que se muestran en la tarjeta de la home. */
+  highlights: string[];
   ctaLabel: string;
   waMessage: string;
   /** Paquete destacado ("Recomendado") en la página de paquetes. */
   featured?: boolean;
+  /** Ilustración del personaje del paquete (en public/). Si falta,
+      la página del paquete muestra un espacio reservado. */
+  character?: { src: string; alt: string };
 }
 
 /** Fila de la tabla comparativa de paquetes.

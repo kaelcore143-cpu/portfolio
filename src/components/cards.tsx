@@ -107,9 +107,51 @@ export function PackCard({ pack, featured = false }: { pack: Pack; featured?: bo
           </li>
         ))}
       </ul>
-      <WaLink message={pack.waMessage} className={featured ? "btn btn-primary pack-cta" : "btn btn-ghost pack-cta"}>
-        <Icon name="whatsapp" /> {pack.ctaLabel}
-      </WaLink>
+      <Link href={`/paquetes/${pack.id}/`} className={featured ? "btn btn-primary pack-cta" : "btn btn-ghost pack-cta"}>
+        Ver paquete {pack.name} <Icon name="arrow-right" />
+      </Link>
     </article>
+  );
+}
+
+/** Tarjeta de paquete para la home: precio arriba, 3 puntos clave,
+    toda la tarjeta enlaza a la página del paquete. */
+export function PackTeaser({ pack }: { pack: Pack }) {
+  return (
+    <Link
+      href={`/paquetes/${pack.id}/`}
+      className={pack.featured ? "pack-teaser pack-teaser--featured reveal" : "pack-teaser reveal"}
+    >
+      {pack.featured ? <span className="pack-flag mono">Recomendado</span> : null}
+      <PackPrice pack={pack} />
+      <span className="pack-teaser-name">{pack.name}</span>
+      <span className="pack-teaser-tagline">{pack.tagline}</span>
+      <ul className="pack-teaser-list">
+        {pack.highlights.map((h) => (
+          <li key={h}>
+            <Icon name="check" /> {h}
+          </li>
+        ))}
+      </ul>
+      <span className="pack-teaser-more mono">
+        Ver paquete <Icon name="arrow-right" />
+      </span>
+    </Link>
+  );
+}
+
+/** Franja "Todos incluyen: …". */
+export function PackIncludesStrip({ items }: { items: string[] }) {
+  return (
+    <div className="pack-includes-strip reveal">
+      <span className="mono">Todos incluyen</span>
+      <ul>
+        {items.map((i) => (
+          <li key={i}>
+            <Icon name="check" /> {i}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

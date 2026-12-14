@@ -1,13 +1,13 @@
 import Link from "next/link";
 // import { AsciiLava } from "@/components/AsciiLava"; // MODO BOCETO
-import { ProjectCard, PackPrice } from "@/components/cards";
+import { PackIncludesStrip, PackTeaser, ProjectCard } from "@/components/cards";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { SafeBoundary } from "@/components/SafeBoundary";
 import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
 import { CtaBand, EmptyState, FaqList, Marquee, ProcessGrid, SectionHeading } from "@/components/ui";
 import { WaLink } from "@/components/WaLink";
-import { packs } from "@/content/offers";
+import { packIncludesAll, packs } from "@/content/offers";
 import { projects } from "@/content/projects";
 import { services } from "@/content/services";
 import { brand, contact, faq, process, testimonials } from "@/content/site";
@@ -128,32 +128,19 @@ export default function HomePage() {
         <div className="section-inner">
           <SectionHeading index="(004) — Paquetes" title="Elige un punto" accent="de partida">
             <p className="section-lead">
-              Cuatro combos con precio aproximado. Todos incluyen dominio el primer año y hosting.
+              Cuatro puntos de partida con precio aproximado. Entra a cada uno para ver todo lo que incluye.
             </p>
           </SectionHeading>
-          <div className="pack-strip">
+          <div className="pack-teaser-grid">
             {packs.map((p) => (
-              <Link
-                key={p.id}
-                href={`/paquetes/#${p.id}`}
-                className={p.featured ? "pack-mini pack-mini--featured reveal" : "pack-mini reveal"}
-              >
-                <span className="pack-number mono">
-                  {p.number} /{p.featured ? " Recomendado" : ""}
-                </span>
-                <span className="pack-mini-name">{p.name}</span>
-                <span className="pack-mini-tagline">{p.tagline}</span>
-                <PackPrice pack={p} size="sm" />
-              </Link>
+              <PackTeaser key={p.id} pack={p} />
             ))}
           </div>
+          <PackIncludesStrip items={packIncludesAll} />
           <div className="section-actions reveal">
-            <Link href="/paquetes/" className="btn btn-primary">
-              Comparar paquetes
+            <Link href="/paquetes/" className="btn btn-ghost">
+              Comparar los 4 paquetes <Icon name="arrow-right" />
             </Link>
-            <WaLink message={contact.messages.paquetes} className="btn btn-ghost">
-              <Icon name="whatsapp" /> Preguntar por WhatsApp
-            </WaLink>
           </div>
         </div>
       </section>
