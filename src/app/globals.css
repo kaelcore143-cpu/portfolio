@@ -1337,3 +1337,26 @@ body { background: transparent; color: var(--color-text); }
   .process-step { padding: var(--space-5); }
   .hero-meta--inline { margin-top: var(--space-6); }
 }
+
+/* Servicios en la home: versión mínima (ícono + nombre). El detalle vive en /servicios/. */
+.section--compact { padding-top: clamp(3rem, 5vw, 4.5rem); padding-bottom: clamp(3rem, 5vw, 4.5rem); }
+.services-compact-head {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-5); flex-wrap: wrap;
+  margin-bottom: var(--space-6);
+}
+.service-mini-list { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.service-mini {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 999px;
+  font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; white-space: nowrap; text-transform: uppercase; letter-spacing: -0.01em;
+  text-decoration: none; color: var(--color-text);
+  transition: border-color var(--duration) var(--ease);
+}
+.service-mini .icon { font-size: 1.1rem; color: var(--color-text-muted); }
+.service-mini:hover { border-color: var(--color-text); }
+.services-grid .service-card { scroll-margin-top: calc(var(--nav-height) + var(--space-5)); }
+@media (max-width: 640px) {
+  .service-mini-list { gap: var(--space-2); }
+  .service-mini { padding: 0.55rem 0.9rem; font-size: 0.8rem; gap: var(--space-2); }
+}

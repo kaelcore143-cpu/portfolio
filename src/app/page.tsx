@@ -1,6 +1,6 @@
 import Link from "next/link";
 // import { AsciiLava } from "@/components/AsciiLava"; // MODO BOCETO
-import { ProjectCard, PackPrice, ServiceCard } from "@/components/cards";
+import { ProjectCard, PackPrice } from "@/components/cards";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { SafeBoundary } from "@/components/SafeBoundary";
@@ -105,23 +105,31 @@ export default function HomePage() {
       </section>
 
       {/* ══════════ 003 · SERVICIOS ══════════ */}
-      <section id="services" className="section section--alt" aria-label="Servicios">
+      <section id="services" className="section section--alt section--compact" aria-label="Servicios">
         <div className="section-inner">
-          <SectionHeading index="(003) — Lo que hago" title="Servicios" />
-          {services.length ? (
-            <div className="services-grid services-grid--compact">
-              {services.map((s) => (
-                <ServiceCard key={s.number} service={s} />
-              ))}
+          <div className="services-compact-head reveal">
+            <div>
+              <span className="section-index">(003) — Lo que hago</span>
+              <h2 className="section-title">Servicios</h2>
             </div>
+            <Link href="/servicios/" className="project-link">
+              Ver qué incluye cada uno <Icon name="arrow-right" />
+            </Link>
+          </div>
+          {services.length ? (
+            <ul className="service-mini-list reveal">
+              {services.map((s) => (
+                <li key={s.number}>
+                  <Link href={`/servicios/#servicio-${s.number}`} className="service-mini">
+                    <Icon name={s.icon} />
+                    <span>{s.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           ) : (
             <EmptyState text="No hay servicios publicados todavía." />
           )}
-          <p className="section-more reveal">
-            <Link href="/servicios/" className="project-link">
-              Ver qué incluye cada servicio <Icon name="arrow-right" />
-            </Link>
-          </p>
         </div>
       </section>
 
