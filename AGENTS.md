@@ -40,7 +40,8 @@ Las capturas llevan `?v=YYYYMMDDx` solo en `src/content/projects.ts`. Al reempla
 - Contraste: `#A51F28` solo sobre fondos claros; texto sobre oscuro con `#FF5A55`.
 - El hero ASCII anima al 45% de velocidad incluso con `prefers-reduced-motion`: es intencional, no "arreglarlo" a parada total.
 - Paleta v2: obsidiana, gris máquina, rojo (`#FF5A55` / `#A51F28`), carmesí de la bufanda (`--crimson: #6F1420`, `--crimson-bright`) y verde ácido. Cada paquete tiene su color vía `data-pack` (`--pack`, `--pack-glow`).
-- Marca en `src/components/brand.tsx`: `GlitchMark` (≠ vectorial), `Wordmark` y `Mascot` (sprite de 9 cuadros en `public/assets/mascota/`, animado solo con CSS; fuente en `brand/mascota/`).
+- Marca en `src/components/brand.tsx`: `GlitchMark` (≠ vectorial), `Wordmark`, `Mascot` (sprite de saludo de 9 cuadros, animado con CSS) y `Pose` (9 poses de la mascota K-01 en `public/assets/mascota/poses/`, recortadas de `brand/mascota/Hoja_de_diseno_K-01.png`). La mascota acompaña cada sección vía la prop `pose` de `SectionHeading` y `PageHero`; cada paquete define su `pose` en `offers.ts`.
+- Glitch: sin cortes automáticos en bucle (se percibían como errores). Solo el ≠ estático y transiciones suaves.
 - Efectos con mouse (spotlight `.fx-spot`, inclinación `.fx-tilt`, halo del cursor) y ráfaga de ≠ al pulsar viven en `src/components/Juice.tsx`; en táctil solo corre la ráfaga. Con movimiento reducido se apagan todos los bucles (sección 28 de `globals.css`).
 
 ## Assets de marca

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GlitchMark, Mascot } from "@/components/brand";
+import { GlitchMark, Pose } from "@/components/brand";
 import { PackIncludesStrip, PackPrice } from "@/components/cards";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
@@ -95,7 +95,7 @@ export default async function PaquetePage({ params }: Props) {
               {p.character ? (
                 <img src={asset(p.character.src)} alt={p.character.alt} width={800} height={1000} className="character-img" />
               ) : (
-                <Mascot size={300} className="character-mascot" label={`Mascota de Kael Core: paquete ${p.name}`} />
+                <Pose name={p.pose} className="character-pose" eager />
               )}
               <ul className="character-badges" aria-label={`Privilegios destacados de ${p.name}`}>
                 {p.highlights.map((h, n) => (

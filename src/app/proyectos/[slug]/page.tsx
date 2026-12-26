@@ -65,6 +65,7 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
         title={p.title}
         lead={p.description}
         crumbs={[{ label: "Proyectos", href: "/proyectos/" }, { label: p.title }]}
+        pose="laptop"
       >
         <div className="tags page-hero-tags">
           {p.tags.map((t) => (

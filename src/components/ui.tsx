@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { brand, contact, marquee as marqueeItems } from "@/content/site";
-import type { Faq, ProcessStep } from "@/content/types";
-import { Mascot } from "./brand";
+import type { Faq, MascotPose, ProcessStep } from "@/content/types";
+import { Mascot, Pose } from "./brand";
 import { Icon } from "./Icon";
 import { WaLink } from "./WaLink";
 
@@ -14,16 +14,20 @@ export function SectionHeading({
   title,
   accent,
   as: Tag = "h2",
+  pose,
   children,
 }: {
   index: string;
   title: string;
   accent?: string;
   as?: "h1" | "h2";
+  /** Pose de la mascota que acompaña la sección. */
+  pose?: MascotPose;
   children?: ReactNode;
 }) {
   return (
-    <header className="section-head reveal">
+    <header className={pose ? "section-head section-head--pose reveal" : "section-head reveal"}>
+      {pose ? <Pose name={pose} className="section-pose" /> : null}
       <span className="section-index">{index}</span>
       <Tag className="section-title">
         {title}
@@ -46,6 +50,7 @@ export function PageHero({
   accent,
   lead,
   crumbs,
+  pose,
   children,
 }: {
   index: string;
@@ -53,10 +58,13 @@ export function PageHero({
   accent?: string;
   lead?: string;
   crumbs?: { label: string; href?: string }[];
+  /** Pose de la mascota a la derecha del encabezado. */
+  pose?: MascotPose;
   children?: ReactNode;
 }) {
   return (
-    <section className="page-hero" aria-label="Encabezado">
+    <section className={pose ? "page-hero page-hero--pose" : "page-hero"} aria-label="Encabezado">
+      {pose ? <Pose name={pose} className="page-hero-pose" eager /> : null}
       <div className="section-inner">
         {crumbs?.length ? (
           <nav className="breadcrumbs mono" aria-label="Ruta de navegación">
@@ -77,7 +85,7 @@ export function PageHero({
           </nav>
         ) : null}
         <span className="section-index">{index}</span>
-        <h1 className="page-title glitch-hover" data-text={accent ? `${title} ${accent}` : title}>
+        <h1 className="page-title">
           {title}
           {accent ? (
             <>

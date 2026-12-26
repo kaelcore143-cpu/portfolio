@@ -21,6 +21,7 @@ export default function ProyectosPage() {
         accent="seleccionados"
         lead="Sitios publicados para negocios reales. Las capturas son de las portadas en producción; cada caso enlaza al sitio en vivo."
         crumbs={[{ label: "Proyectos" }]}
+        pose="laptop"
       />
       <section className="section section--tight" aria-label="Lista de proyectos">
         <div className="section-inner">

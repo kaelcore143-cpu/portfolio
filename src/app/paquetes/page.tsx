@@ -28,6 +28,7 @@ export default function PaquetesPage() {
         accent="y precios aprox."
         lead="Cuatro puntos de partida con precio aproximado. El valor final se confirma por escrito en la propuesta, según lo que necesite tu proyecto."
         crumbs={[{ label: "Paquetes" }]}
+        pose="relajado"
       >
         <ul className="pack-includes mono" aria-label="Incluido en todos los paquetes">
           <li>

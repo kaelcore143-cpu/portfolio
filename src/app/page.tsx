@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AsciiLava } from "@/components/AsciiLava";
-import { GlitchMark, Mascot } from "@/components/brand";
+import { GlitchMark, Mascot, Pose } from "@/components/brand";
 import { PackIncludesStrip, PackTeaser, ProjectCard } from "@/components/cards";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
@@ -46,9 +46,7 @@ export default function HomePage() {
             </p>
             <h1 className="hero-title">
               {brand.headline}{" "}
-              <span className="accent glitch" data-text={brand.headlineAccent}>
-                {brand.headlineAccent}
-              </span>
+              <span className="accent">{brand.headlineAccent}</span>
             </h1>
             <p className="hero-desc">{brand.description}</p>
             <div className="hero-btns">
@@ -85,7 +83,7 @@ export default function HomePage() {
       {/* ══════════ 002 · PROYECTOS ══════════ */}
       <section id="projects" className="section" aria-label="Proyectos">
         <div className="section-inner">
-          <SectionHeading index="(002) — Trabajo reciente" title="Proyectos" accent="seleccionados" />
+          <SectionHeading index="(002) — Trabajo reciente" title="Proyectos" accent="seleccionados" pose="laptop" />
           {featuredProjects.length ? (
             <div className="project-grid">
               {featuredProjects.map((p) => (
@@ -107,6 +105,7 @@ export default function HomePage() {
       <section id="services" className="section section--alt section--compact" aria-label="Servicios">
         <div className="section-inner">
           <div className="services-compact-head reveal">
+            <Pose name="pensando" className="section-pose section-pose--inline" />
             <div>
               <span className="section-index">(003) — Lo que hago</span>
               <h2 className="section-title">Servicios</h2>
@@ -137,7 +136,7 @@ export default function HomePage() {
       {/* ══════════ 004 · PAQUETES ══════════ */}
       <section id="offer" className="section" aria-label="Paquetes">
         <div className="section-inner">
-          <SectionHeading index="(004) — Paquetes" title="Elige un punto" accent="de partida">
+          <SectionHeading index="(004) — Paquetes" title="Elige un punto" accent="de partida" pose="relajado">
             <p className="section-lead">
               Cuatro puntos de partida con precio aproximado. Entra a cada uno para ver todo lo que incluye.
             </p>
@@ -159,7 +158,7 @@ export default function HomePage() {
       {/* ══════════ 005 · PROCESO ══════════ */}
       <section id="process" className="section section--alt" aria-label="Proceso de contratación">
         <div className="section-inner">
-          <SectionHeading index="(005) — Cómo trabajamos" title="De la consulta" accent="a la entrega" />
+          <SectionHeading index="(005) — Cómo trabajamos" title="De la consulta" accent="a la entrega" pose="leyendo" />
           <ProcessGrid steps={process} />
         </div>
       </section>
@@ -167,7 +166,7 @@ export default function HomePage() {
       {/* ══════════ 006 · TESTIMONIOS + PREGUNTAS ══════════ */}
       <section id="faq" className="section" aria-label="Testimonios y preguntas frecuentes">
         <div className="section-inner">
-          <SectionHeading index="(006) — Antes de escribirme" title="Lo que dicen" accent="y lo que preguntan" />
+          <SectionHeading index="(006) — Antes de escribirme" title="Lo que dicen" accent="y lo que preguntan" pose="saludo" />
           <div className="duo">
             <div id="testimonials" className="duo-col">
               <h3 className="duo-title mono">Testimonios</h3>

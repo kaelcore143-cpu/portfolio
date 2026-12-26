@@ -1,3 +1,15 @@
+/** Poses de la mascota K-01 (archivos en public/assets/mascota/poses/). */
+export type MascotPose =
+  | "frente"
+  | "perfil"
+  | "espalda"
+  | "laptop"
+  | "pensando"
+  | "relajado"
+  | "durmiendo"
+  | "leyendo"
+  | "saludo";
+
 /* Tipos del contenido del sitio.
    Cualquier campo obligatorio que falte hace fallar el build
    (TypeScript) en vez de dejar la página rota en producción. */
@@ -69,6 +81,8 @@ export interface Pack {
   waMessage: string;
   /** Paquete destacado ("Recomendado") en la página de paquetes. */
   featured?: boolean;
+  /** Pose de la mascota K-01 que representa el paquete. */
+  pose: MascotPose;
   /** Ilustración del personaje del paquete (en public/). Si falta,
       la página del paquete muestra un espacio reservado. */
   character?: { src: string; alt: string };

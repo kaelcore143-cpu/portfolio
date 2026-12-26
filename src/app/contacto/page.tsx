@@ -24,6 +24,7 @@ export default function ContactoPage() {
         accent="tu web"
         lead="Escríbeme por WhatsApp y respondo en máximo 1 día hábil con tres preguntas: objetivo, plazo y presupuesto. Desde ahí te paso una propuesta por escrito."
         crumbs={[{ label: "Contacto" }]}
+        pose="laptop"
       />
 
       <section className="section section--tight" aria-label="Canales de contacto">
@@ -72,14 +73,14 @@ export default function ContactoPage() {
 
       <section className="section" aria-label="Qué pasa después">
         <div className="section-inner">
-          <SectionHeading index="(002) — Qué pasa después" title="De la consulta" accent="a la entrega" />
+          <SectionHeading index="(002) — Qué pasa después" title="De la consulta" accent="a la entrega" pose="leyendo" />
           <ProcessGrid steps={process} />
         </div>
       </section>
 
       <section id="preguntas" className="section section--alt" aria-label="Preguntas frecuentes">
         <div className="section-inner">
-          <SectionHeading index="(003) — Preguntas frecuentes" title="Antes de" accent="escribirme" />
+          <SectionHeading index="(003) — Preguntas frecuentes" title="Antes de" accent="escribirme" pose="pensando" />
           <FaqList items={faq} />
         </div>
       </section>
