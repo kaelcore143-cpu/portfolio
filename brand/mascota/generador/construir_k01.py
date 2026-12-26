@@ -226,6 +226,13 @@ q.put('taza','r',mug); q.put('taza','c',poly([(138,248),(234,248),(232,263),(140
 steam=lambda x,y:taper([(x,y),(x+16,y-20),(x-2,y-40)],7)
 q.done('cafe',[('p1','c',steam(322,232)),('p2','c',steam(340,218))][:0])
 
+# control de videojuego: placa con dos agarres
+pad=smooth(limb((128,312,27),(242,312,27))|limb((122,316,25),(112,350,17))|limb((248,316,25),(258,350,17))|poly([(120,287),(250,287),(250,336),(120,336)],2),5*k)
+q=base(torso); q.put('body','c',limb((224,268,24),(288,340,27)),JR); q.put('body','c',limb((144,268,24),(82,340,27)),JL); finish(q); q.put('control','n',pad)
+q.put('body','c',limb((288,342,27),(258,336,23)),(292,324,18,34)); q.put('body','c',limb((82,342,27),(112,336,23)),(78,324,18,34))
+q.done('gamer',[('control','c',poly2([(145,296),(153,296),(153,304),(161,304),(161,312),(153,312),(153,320),(145,320),(145,312),(137,312),(137,304),(145,304)])),
+ ('control','r',poly2([(179,300),(191,300),(191,312),(179,312)])),('b1','g',circ(213,314,6.5)),('b2','r2',circ(228,301,6.5))])
+
 ph=poly([(262,176),(318,192),(296,280),(240,264)],3)
 q=base(torsoL); q.put('body','c',limb((222,268,25),(290,342,28)),JR); finish(q); q.put('telefono','n',ph)
 q.put('body','c',limb((290,344,28),(300,276,26),(300,262,25)),(290,350,22,50)); q.put('body','c',limb((286,262,13),(262,248,9)),(296,262,12,22))
@@ -233,8 +240,8 @@ q.done('celular',[('telefono','r',poly2([(281,212),(295,216),(291,231),(277,227)
 
 # ---------- exportar ----------
 LABEL={'saludo':'Saludando','frente':'De frente','perfil':'De perfil','espalda':'De espalda','sentado':'Sentada','laptop':'En la laptop','pensando':'Pensando','relajado':'Relajada','leyendo':'Leyendo','durmiendo':'Durmiendo',
- 'celebrar':'Celebrando','senalar':'Señalando','idea':'¡Idea!','pulgar':'Pulgar arriba','encogido':'¿Y ahora?','cruzado':'Brazos cruzados','corazon':'Con cariño','cafe':'Con café','celular':'En el celular'}
-FILL={'c':'#E6D8D1','r':'url(#g)','k':'#0B0B0B','n':'#0B0B0B','f':'#3F0910'}
+ 'celebrar':'Celebrando','senalar':'Señalando','idea':'¡Idea!','pulgar':'Pulgar arriba','encogido':'¿Y ahora?','cruzado':'Brazos cruzados','corazon':'Con cariño','cafe':'Con café','celular':'En el celular','gamer':'Jugando'}
+FILL={'c':'#E6D8D1','r':'url(#g)','k':'#0B0B0B','n':'#0B0B0B','f':'#3F0910','g':'#B8F23B','r2':'#FF5A55'}
 RIGHT_TAIL={'perfil','espalda','relajado'}
 CSS=("g{transform-box:fill-box}"
  ".f{transform-origin:50% 100%;animation:b 3.6s ease-in-out infinite}@keyframes b{50%{transform:scaleY(1.012)}}"
@@ -245,6 +252,7 @@ EXTRA={
  'corazon':".corazon{transform-origin:50% 60%;animation:c 1.3s ease-in-out infinite}@keyframes c{0%,40%,100%{transform:none}15%{transform:scale(1.07)}28%{transform:scale(1.02)}}",
  'celebrar':".f{animation:j .9s ease-in-out infinite}@keyframes j{50%{transform:scaleY(1.035)}}",
  'durmiendo':".f{animation-duration:4.6s}@keyframes b{50%{transform:scaleY(1.025)}}.head{animation:none}.p1,.p2{animation:z 3.2s ease-in-out infinite!important}.p2{animation-delay:.35s!important}@keyframes z{0%{opacity:0;transform:translateY(10px)}35%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}",
+ 'gamer':".b1,.b2{transform-origin:50% 50%;animation:k 1.1s steps(1) infinite}.b2{animation-delay:-.4s}@keyframes k{0%,100%{transform:none}30%{transform:scale(.7)}48%{transform:none}}",
  'pensando':"@keyframes p{0%,15%{opacity:.15}35%,80%{opacity:1}100%{opacity:.15}}.p2{animation-delay:.3s}.p3{animation-delay:.6s}",
 }
 PROPS=".p1,.p2,.p3{animation:p 1.9s ease-in-out infinite}@keyframes p{0%,100%{opacity:.35;transform:scale(.86)}50%{opacity:1;transform:none}}.p1,.p2,.p3{transform-origin:50% 100%}"
@@ -260,7 +268,8 @@ for n,p in P.items():
     x0,y0,x1,y1=bounds(p,sw); w,h=x1-x0,y1-y0; g=''; cur=None
     for L in p.lay:
         if L['part']!=cur: g+=('</g>' if cur else '')+f'<g class="{L["part"]}">'; cur=L['part']
-        c=L['col']; plain=c=='f' or L['part']=='patch'
+        c=L['col']; plain=c in('f','g','r2') or L['part']=='patch'
+        plain|=L['part']=='control' and c!='n'
         st='' if plain else ' stroke="#E6D8D1" stroke-width="5"' if c=='n' else ' stroke="#0B0B0B"'
         g+=f'<path d="{L["d"]}" fill="{FILL[c]}"{st}/>'
     css=CSS+PROPS+EXTRA.get(n,'')+('.tail{transform-origin:0 0}' if n in RIGHT_TAIL else '')+"@media (prefers-reduced-motion:reduce){*{animation:none!important}}"

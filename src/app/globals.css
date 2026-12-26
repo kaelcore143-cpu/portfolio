@@ -1833,6 +1833,21 @@ main, .site-footer { position: relative; z-index: 1; }
   .contact-mascot { display: none; } /* la pose del encabezado ya queda justo encima */
 }
 
+/* Ilustración de la tarjeta ancha de servicios: solo PC y solo si la tarjeta
+   ocupa la fila completa. Oculta no se descarga (loading="lazy"). */
+.service-art { display: none; }
+@media (min-width: 861px) {
+  .services-grid--detailed > .service-card:last-child:nth-child(2n + 1) .service-art {
+    position: absolute; right: clamp(1rem, 4vw, 4.5rem); bottom: 0; top: 0;
+    display: flex; align-items: flex-end; pointer-events: none;
+  }
+  .service-art-screen { height: auto; width: clamp(15rem, 27vw, 23rem); align-self: center; }
+  .service-art-pose { height: clamp(10rem, 17vw, 15.5rem); width: auto; margin-left: -1.5rem; }
+}
+@media (min-width: 1101px) {
+  .services-grid--detailed > .service-card:last-child:not(:nth-child(3n + 1)) .service-art { display: none; }
+}
+
 /* Hoja de poses (/mascota/) */
 .k01-sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-5); }
 .k01-sheet-item { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-5) var(--space-4); border: 1px solid var(--machine-gray); border-radius: var(--radius); background: var(--color-surface); text-align: center; }

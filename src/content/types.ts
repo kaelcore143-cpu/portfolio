@@ -53,6 +53,9 @@ export interface Service {
   title: string;
   description: string;
   deliverables: string[];
+  /** Ilustración decorativa para la tarjeta ancha de /servicios/ (solo PC):
+      una imagen de public/ y la pose de la mascota que la acompaña. */
+  art?: { image: string; w: number; h: number; pose: MascotPose };
 }
 
 export interface Pack {

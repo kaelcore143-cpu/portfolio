@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { Pack, Project, Service } from "@/content/types";
+import { asset } from "@/lib/asset";
+import { Pose } from "./brand";
 import { Icon } from "./Icon";
 import { ProjectImage } from "./ProjectImage";
 import { WaLink } from "./WaLink";
@@ -29,6 +31,12 @@ export function ServiceCard({ service: s, detailed = false }: { service: Service
         <WaLink message={serviceMessage(s)} className="service-link">
           Cotizar <Icon name="arrow-right" />
         </WaLink>
+      ) : null}
+      {detailed && s.art ? (
+        <div className="service-art" aria-hidden="true">
+          <img src={asset(s.art.image)} alt="" width={s.art.w} height={s.art.h} loading="lazy" decoding="async" className="service-art-screen" />
+          <Pose name={s.art.pose} className="service-art-pose" />
+        </div>
       ) : null}
     </article>
   );

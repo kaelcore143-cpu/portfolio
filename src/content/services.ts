@@ -73,5 +73,6 @@ export const services: Service[] = [
     description:
       "Línea secundaria: juegos 2D con Godot, game design, UI y publicación en itch.io.",
     deliverables: ["Game design", "Mecánicas", "Interfaz", "Publicación"],
+    art: { image: "assets/servicios/mini-juego.svg", w: 424, h: 292, pose: "gamer" },
   },
 ];

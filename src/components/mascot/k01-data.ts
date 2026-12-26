@@ -21,6 +21,7 @@ export const K01_POSES = {
   corazon: { label: "Con cariño", w: 317, h: 394 },
   cafe: { label: "Con café", w: 320, h: 394 },
   celular: { label: "En el celular", w: 333, h: 394 },
+  gamer: { label: "Jugando", w: 327, h: 394 },
 } as const;
 
 export type MascotPose = keyof typeof K01_POSES;
