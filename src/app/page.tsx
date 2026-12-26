@@ -1,5 +1,6 @@
 import Link from "next/link";
-// import { AsciiLava } from "@/components/AsciiLava"; // MODO BOCETO
+import { AsciiLava } from "@/components/AsciiLava";
+import { GlitchMark, Mascot } from "@/components/brand";
 import { PackIncludesStrip, PackTeaser, ProjectCard } from "@/components/cards";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
@@ -33,17 +34,21 @@ export default function HomePage() {
 
       {/* ══════════ 001 · HERO ══════════ */}
       <section id="hero" className="hero hero--center" aria-label="Presentación">
-        {/* MODO BOCETO: animación ASCII desactivada mientras se reorganiza la distribución.
         <SafeBoundary>
           <AsciiLava />
-        </SafeBoundary> */}
+        </SafeBoundary>
+        <div className="hero-glow" aria-hidden="true" />
+        <GlitchMark className="hero-mark" />
         <div className="hero-inner">
           <div className="hero-main">
             <p className="hero-kicker mono">
               {brand.kicker} <span className="symbol">{brand.symbol}</span>
             </p>
             <h1 className="hero-title">
-              {brand.headline} <span className="accent">{brand.headlineAccent}</span>
+              {brand.headline}{" "}
+              <span className="accent glitch" data-text={brand.headlineAccent}>
+                {brand.headlineAccent}
+              </span>
             </h1>
             <p className="hero-desc">{brand.description}</p>
             <div className="hero-btns">
@@ -66,6 +71,12 @@ export default function HomePage() {
               ))}
             </dl>
           </div>
+        </div>
+        <div className="hero-mascot">
+          <p className="speech-bubble mono" aria-hidden="true">
+            ¡Hola! ¿Hacemos tu web<span className="symbol">?</span>
+          </p>
+          <Mascot size={170} />
         </div>
       </section>
 

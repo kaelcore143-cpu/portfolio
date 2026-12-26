@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Mascot } from "@/components/brand";
 import { Icon } from "@/components/Icon";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export default function NotFound() {
   return (
     <section className="page-hero page-hero--404" aria-label="Página no encontrada">
       <div className="section-inner">
+        <Mascot size={150} className="notfound-mascot" label="Mascota de Kael Core saludando" />
         <span className="section-index">(404) — Ruta no encontrada</span>
         <h1 className="page-title">
           Esta página <span className="accent">≠ existe</span>

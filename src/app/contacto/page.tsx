@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Mascot } from "@/components/brand";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqList, PageHero, ProcessGrid, SectionHeading } from "@/components/ui";
@@ -28,7 +29,8 @@ export default function ContactoPage() {
       <section className="section section--tight" aria-label="Canales de contacto">
         <div className="section-inner">
           <div className="contact-grid">
-            <article className="contact-card contact-card--primary reveal">
+            <article className="contact-card contact-card--primary fx-spot reveal">
+              <Mascot size={120} className="contact-mascot" />
               <span className="mono contact-kicker">Canal principal</span>
               <h2 className="contact-title">
                 <Icon name="whatsapp" /> WhatsApp
@@ -38,7 +40,7 @@ export default function ContactoPage() {
                 <Icon name="whatsapp" /> Escribir por WhatsApp
               </WaLink>
             </article>
-            <article className="contact-card reveal">
+            <article className="contact-card fx-spot reveal">
               <span className="mono contact-kicker">También</span>
               <h2 className="contact-title">
                 <Icon name="instagram" /> Instagram

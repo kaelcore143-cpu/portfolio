@@ -37,7 +37,7 @@ export function ServiceCard({ service: s, detailed = false }: { service: Service
 /** Tarjeta de proyecto (masonry). Enlaza a la página del caso. */
 export function ProjectCard({ project: p }: { project: Project }) {
   return (
-    <article className="masonry-item project-card reveal">
+    <article className="masonry-item project-card fx-spot fx-tilt reveal">
       <Link href={`/proyectos/${p.slug}/`} className="masonry-media" tabIndex={-1} aria-hidden="true">
         <ProjectImage src={p.image} alt={p.alt} aspect="16/10" />
       </Link>
@@ -91,7 +91,7 @@ export function PackPrice({ pack, size = "lg" }: { pack: Pack; size?: "lg" | "sm
 
 export function PackCard({ pack, featured = false }: { pack: Pack; featured?: boolean }) {
   return (
-    <article className={featured ? "pack-card pack-card--featured reveal" : "pack-card reveal"} id={pack.id}>
+    <article className={featured ? "pack-card pack-card--featured fx-spot reveal" : "pack-card fx-spot reveal"} id={pack.id} data-pack={pack.id}>
       {featured ? <span className="pack-flag mono">Recomendado</span> : null}
       <span className="pack-number mono">{pack.number} /</span>
       <h3 className="pack-name">{pack.name}</h3>
@@ -120,7 +120,8 @@ export function PackTeaser({ pack }: { pack: Pack }) {
   return (
     <Link
       href={`/paquetes/${pack.id}/`}
-      className={pack.featured ? "pack-teaser pack-teaser--featured reveal" : "pack-teaser reveal"}
+      className={pack.featured ? "pack-teaser pack-teaser--featured fx-spot fx-tilt reveal" : "pack-teaser fx-spot fx-tilt reveal"}
+      data-pack={pack.id}
     >
       {pack.featured ? <span className="pack-flag mono">Recomendado</span> : null}
       <PackPrice pack={pack} />

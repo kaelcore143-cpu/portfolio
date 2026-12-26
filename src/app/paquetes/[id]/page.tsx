@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { GlitchMark, Mascot } from "@/components/brand";
 import { PackIncludesStrip, PackPrice } from "@/components/cards";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
@@ -84,19 +85,29 @@ export default async function PaquetePage({ params }: Props) {
         </div>
       </PageHero>
 
-      <section className="section section--tight" aria-label={`Detalle del paquete ${p.name}`}>
+      <section className="section section--tight pack-detail-section" data-pack={p.id} aria-label={`Detalle del paquete ${p.name}`}>
         <div className="section-inner pack-detail">
           {/* Espacio del personaje: representa los privilegios del paquete (Fase 4). */}
-          <figure className="character-slot reveal">
-            {p.character ? (
-              <img src={asset(p.character.src)} alt={p.character.alt} width={800} height={1000} />
-            ) : (
-              <div className="character-placeholder" role="img" aria-label={`Espacio reservado para el personaje del paquete ${p.name}`}>
-                <span className="mono">Personaje</span>
-                <strong>{p.name}</strong>
-                <span className="character-placeholder-note">Espacio reservado · 4:5</span>
-              </div>
-            )}
+          <figure className="character-slot reveal" data-pack={p.id}>
+            <div className="character-stage">
+              <div className="character-aura" aria-hidden="true" />
+              <GlitchMark className="character-mark" />
+              {p.character ? (
+                <img src={asset(p.character.src)} alt={p.character.alt} width={800} height={1000} className="character-img" />
+              ) : (
+                <Mascot size={300} className="character-mascot" label={`Mascota de Kael Core: paquete ${p.name}`} />
+              )}
+              <ul className="character-badges" aria-label={`Privilegios destacados de ${p.name}`}>
+                {p.highlights.map((h, n) => (
+                  <li key={h} className={`badge badge--${n + 1}`}>
+                    <Icon name="check" /> {h}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figcaption className="mono">
+              <span className="character-tier">{p.number}</span> Nivel {p.name}
+            </figcaption>
           </figure>
 
           <div className="pack-detail-body">
@@ -133,13 +144,13 @@ export default async function PaquetePage({ params }: Props) {
           <PackIncludesStrip items={packIncludesAll} />
 
           <nav className="case-nav reveal" aria-label="Otros paquetes">
-            <Link href={`/paquetes/${prev.id}/`} className="case-nav-link">
+            <Link href={`/paquetes/${prev.id}/`} className="case-nav-link fx-spot">
               <span className="mono">
                 <Icon name="arrow-left" /> Anterior
               </span>
               <span className="case-nav-title">{prev.name}</span>
             </Link>
-            <Link href={`/paquetes/${next.id}/`} className="case-nav-link case-nav-link--next">
+            <Link href={`/paquetes/${next.id}/`} className="case-nav-link case-nav-link--next fx-spot">
               <span className="mono">
                 Siguiente <Icon name="arrow-right" />
               </span>
