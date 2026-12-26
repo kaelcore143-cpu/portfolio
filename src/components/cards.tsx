@@ -83,6 +83,22 @@ export function ProjectCard({ project: p }: { project: Project }) {
   );
 }
 
+/** Medidor de poder del paquete: 4 segmentos, uno por nivel. */
+export function PowerMeter({ pack }: { pack: Pack }) {
+  return (
+    <span className="power" role="img" aria-label={`Nivel de poder ${pack.level} de 4`}>
+      <span className="power-label mono" aria-hidden="true">
+        Poder {pack.level}/4
+      </span>
+      <span className="power-bar" aria-hidden="true">
+        {[1, 2, 3, 4].map((n) => (
+          <i key={n} className={n <= pack.level ? "is-on" : undefined} />
+        ))}
+      </span>
+    </span>
+  );
+}
+
 /** Precio con la marca de "aproximado" siempre visible. */
 export function PackPrice({ pack, size = "lg" }: { pack: Pack; size?: "lg" | "sm" }) {
   return (
@@ -101,7 +117,8 @@ export function PackCard({ pack, featured = false }: { pack: Pack; featured?: bo
   return (
     <article className={featured ? "pack-card pack-card--featured fx-spot reveal" : "pack-card fx-spot reveal"} id={pack.id} data-pack={pack.id}>
       {featured ? <span className="pack-flag mono">Recomendado</span> : null}
-      <span className="pack-number mono">{pack.number} /</span>
+      <Pose name={pack.pose} className="pack-pose" />
+      <PowerMeter pack={pack} />
       <h3 className="pack-name">{pack.name}</h3>
       <p className="pack-tagline">{pack.tagline}</p>
       <PackPrice pack={pack} />
@@ -116,7 +133,7 @@ export function PackCard({ pack, featured = false }: { pack: Pack; featured?: bo
         ))}
       </ul>
       <Link href={`/paquetes/${pack.id}/`} className={featured ? "btn btn-primary pack-cta" : "btn btn-ghost pack-cta"}>
-        Ver paquete {pack.name} <Icon name="arrow-right" />
+        Ver y probar ejemplo <Icon name="arrow-right" />
       </Link>
     </article>
   );
@@ -132,6 +149,8 @@ export function PackTeaser({ pack }: { pack: Pack }) {
       data-pack={pack.id}
     >
       {pack.featured ? <span className="pack-flag mono">Recomendado</span> : null}
+      <Pose name={pack.pose} className="pack-pose" />
+      <PowerMeter pack={pack} />
       <PackPrice pack={pack} />
       <span className="pack-teaser-name">{pack.name}</span>
       <span className="pack-teaser-tagline">{pack.tagline}</span>
@@ -143,7 +162,7 @@ export function PackTeaser({ pack }: { pack: Pack }) {
         ))}
       </ul>
       <span className="pack-teaser-more mono">
-        Ver paquete <Icon name="arrow-right" />
+        Ver paquete y ejemplo <Icon name="arrow-right" />
       </span>
     </Link>
   );

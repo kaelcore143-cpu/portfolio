@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GlitchMark, Pose } from "@/components/brand";
-import { PackIncludesStrip, PackPrice } from "@/components/cards";
+import { Pose } from "@/components/brand";
+import { PackIncludesStrip, PackPrice, PowerMeter } from "@/components/cards";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { CtaBand, PageHero } from "@/components/ui";
+import { SafeBoundary } from "@/components/SafeBoundary";
+import { PackDemo } from "@/components/PackDemo";
+import { CtaBand, PageHero, SectionHeading } from "@/components/ui";
 import { WaLink } from "@/components/WaLink";
 import { getPack, packIncludesAll, packs, priceNote } from "@/content/offers";
 import { asset, SITE_URL } from "@/lib/asset";
@@ -39,9 +41,6 @@ export default async function PaquetePage({ params }: Props) {
   const p = getPack(id);
   if (!p) notFound();
 
-  const i = packs.findIndex((x) => x.id === p.id);
-  const prev = packs[(i - 1 + packs.length) % packs.length];
-  const next = packs[(i + 1) % packs.length];
   const path = `/paquetes/${p.id}/`;
 
   return (
@@ -87,26 +86,25 @@ export default async function PaquetePage({ params }: Props) {
 
       <section className="section section--tight pack-detail-section" data-pack={p.id} aria-label={`Detalle del paquete ${p.name}`}>
         <div className="section-inner pack-detail">
-          {/* Espacio del personaje: representa los privilegios del paquete (Fase 4). */}
+          {/* La K-01 sube de nivel con cada paquete (poses nivel1…nivel4). */}
           <figure className="character-slot reveal" data-pack={p.id}>
             <div className="character-stage">
-              <div className="character-aura" aria-hidden="true" />
-              <GlitchMark className="character-mark" />
+              <PowerMeter pack={p} />
               {p.character ? (
                 <img src={asset(p.character.src)} alt={p.character.alt} width={800} height={1000} className="character-img" />
               ) : (
-                <Pose name={p.pose} className="character-pose" eager />
+                <Pose name={p.pose} className="character-pose" eager label={`K-01 en el nivel de poder ${p.level} de 4`} />
               )}
-              <ul className="character-badges" aria-label={`Privilegios destacados de ${p.name}`}>
-                {p.highlights.map((h, n) => (
-                  <li key={h} className={`badge badge--${n + 1}`}>
+            </div>
+            <figcaption>
+              <span className="mono">Poderes de este nivel</span>
+              <ul className="power-list">
+                {p.highlights.map((h) => (
+                  <li key={h}>
                     <Icon name="check" /> {h}
                   </li>
                 ))}
               </ul>
-            </div>
-            <figcaption className="mono">
-              <span className="character-tier">{p.number}</span> Nivel {p.name}
             </figcaption>
           </figure>
 
@@ -142,20 +140,40 @@ export default async function PaquetePage({ params }: Props) {
 
         <div className="section-inner">
           <PackIncludesStrip items={packIncludesAll} />
+        </div>
+      </section>
 
-          <nav className="case-nav reveal" aria-label="Otros paquetes">
-            <Link href={`/paquetes/${prev.id}/`} className="case-nav-link fx-spot">
-              <span className="mono">
-                <Icon name="arrow-left" /> Anterior
-              </span>
-              <span className="case-nav-title">{prev.name}</span>
-            </Link>
-            <Link href={`/paquetes/${next.id}/`} className="case-nav-link case-nav-link--next fx-spot">
-              <span className="mono">
-                Siguiente <Icon name="arrow-right" />
-              </span>
-              <span className="case-nav-title">{next.name}</span>
-            </Link>
+      <section id="ejemplo" className="section section--alt" aria-label={`Ejemplo de sitio ${p.name}`}>
+        <div className="section-inner">
+          <SectionHeading index={`(${p.number}) — Ejemplo`} title="Así podría" accent="verse">
+            <p className="section-lead">
+              <strong>{p.example.name}</strong> es un negocio ficticio. {p.example.intro}
+            </p>
+          </SectionHeading>
+          <SafeBoundary>
+            <PackDemo id={p.id} name={p.example.name} tryIt={p.example.tryIt} />
+          </SafeBoundary>
+        </div>
+      </section>
+
+      <section className="section" aria-label="Niveles">
+        <div className="section-inner">
+          <SectionHeading index="Niveles" title="Elige tu" accent="nivel" />
+          <nav className="levels reveal" aria-label="Paquetes por nivel">
+            {packs.map((x) => (
+              <Link
+                key={x.id}
+                href={`/paquetes/${x.id}/`}
+                className="level fx-spot"
+                data-pack={x.id}
+                aria-current={x.id === p.id ? "page" : undefined}
+              >
+                <Pose name={x.pose} className="level-pose" />
+                <PowerMeter pack={x} />
+                <span className="level-name">{x.name}</span>
+                <span className="level-price">≈{x.price} {x.currency}</span>
+              </Link>
+            ))}
           </nav>
         </div>
       </section>

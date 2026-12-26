@@ -76,6 +76,15 @@ export interface Pack {
   waMessage: string;
   /** Paquete destacado ("Recomendado") en la página de paquetes. */
   featured?: boolean;
+  /** Nivel de poder (1 a 4): ordena los paquetes y llena el medidor. */
+  level: 1 | 2 | 3 | 4;
+  /** Sitio de ejemplo en public/ejemplos/<id>/ (negocio ficticio). */
+  example: {
+    name: string;
+    intro: string;
+    /** Cosas que el visitante puede probar dentro del ejemplo. */
+    tryIt: string[];
+  };
   /** Pose de la mascota K-01 que representa el paquete. */
   pose: MascotPose;
   /** Ilustración del personaje del paquete (en public/). Si falta,

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vivero Raíz — ejemplo del paquete Catálogo</title>
+<style>
+@font-face{font-family:Bricolage;src:url(../fonts/bricolage.woff2);font-weight:200 800;font-display:swap}
+:root{--bosque:#0F3D2E;--hoja:#2E8B57;--menta:#DDF1E4;--lima:#C9F04D;--papel:#fff;--tinta:#12241D;--gris:#587065}
+*{box-sizing:border-box;margin:0}body{font:400 16px/1.45 Bricolage,system-ui,sans-serif;color:var(--tinta);background:var(--papel);padding-bottom:84px}
+.w{max-width:1180px;margin:auto;padding:0 24px}button,input{font:inherit;color:inherit}
+header{background:var(--bosque);color:#fff}header .w{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding-top:34px;padding-bottom:34px}
+.logo{font-weight:700;font-size:19px}h1{font-size:clamp(36px,5vw,62px);line-height:1;font-weight:700;letter-spacing:-.03em;margin-top:20px;max-width:14ch;text-wrap:balance}
+.qr{display:flex;gap:14px;align-items:center;background:#ffffff14;padding:14px 18px 14px 14px;border-radius:16px;max-width:290px;font-size:15px}.qr svg{width:92px;flex:none;background:#fff;border-radius:8px;padding:7px}
+.barra{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #dbe6df}.barra .w{display:flex;gap:14px;align-items:center;padding-top:14px;padding-bottom:14px}
+.barra input{flex:0 1 290px;min-width:0;padding:11px 16px;border:1.5px solid #b9cbc1;border-radius:12px;background:#fff}.barra input:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offset:2px}
+.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.cats button{border:0;background:var(--menta);padding:11px 17px;border-radius:12px;white-space:nowrap;cursor:pointer;transition:background .15s}.cats button:hover{background:#c3e6d0}.cats button[aria-pressed=true]{background:var(--bosque);color:#fff}
+.n{color:var(--gris);padding:22px 0 14px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.p{display:flex;flex-direction:column}.p .f{background:var(--menta);border-radius:18px;aspect-ratio:1;display:grid;place-items:end center;overflow:hidden}.p svg{width:82%;transition:transform .3s;transform-origin:50% 100%}.p:hover svg{transform:scale(1.05)}
+.p h2{font-size:18px;font-weight:600;margin-top:12px;line-height:1.2}.p small{color:var(--gris);font-size:14.5px}.p .c{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;font-weight:600;font-size:18px}
+.mas{border:0;background:var(--lima);font-weight:600;font-size:15px;padding:9px 15px;border-radius:10px;cursor:pointer}.mas:hover{background:#b5dc35}
+.nada{grid-column:1/-1;padding:50px 0;color:var(--gris);font-size:18px}
+.pedido{position:fixed;left:0;right:0;bottom:0;background:var(--bosque);color:#fff;z-index:6}.pedido .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}.pedido b{font-weight:600;font-size:18px}.pedido span{display:block;color:#b9d8c8;font-size:15px}.pedido button{border:0;background:var(--lima);color:var(--tinta);font-weight:600;padding:13px 22px;border-radius:12px;cursor:pointer}.pedido button:disabled{opacity:.45;cursor:default}
+footer{padding:40px 0 26px;color:var(--gris);font-size:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.w{padding-left:18px;padding-right:18px}header .w{grid-template-columns:1fr;gap:20px;padding-top:24px;padding-bottom:24px}.qr{display:none}.barra .w{flex-direction:column;align-items:stretch;gap:10px}.barra input{flex:none}.grid{grid-template-columns:1fr 1fr;gap:16px 14px}.p .c{flex-wrap:wrap;gap:6px}.mas{width:100%}.pedido button{padding:12px 16px}}
+</style>
+</head>
+<body>
+<header><div class="w"><div><div class="logo">Vivero Raíz</div><h1>Plantas que sí aguantan tu casa</h1></div><div class="qr"><svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true" id="qr"></svg><span>Este código va en la vitrina: el cliente lo escanea y ve el catálogo.</span></div></div></header>
+<div class="barra"><div class="w"><input id="q" type="search" placeholder="Buscar una planta" aria-label="Buscar una planta"><div class="cats" id="cats" role="group" aria-label="Categorías"></div></div></div>
+<main class="w"><p class="n" id="n" role="status"></p><div class="grid" id="g"></div></main>
+<footer><div class="w">Vivero Raíz es un negocio ficticio. Sitio de ejemplo hecho por Kael Core.</div></footer>
+<div class="pedido"><div class="w"><div><b id="t">Tu pedido está vacío</b><span id="d">Agrega plantas para armarlo</span></div><button id="ir" disabled>Pedir por WhatsApp</button></div></div>
+<script src="../ejemplo.js"></script>
+<script>
+var V="#2E8B57",O="#0F3D2E",L="#7CC576";
+function hoja(x,y,w,h,r,c){return '<path transform="translate('+x+' '+y+') rotate('+r+')" d="M0 0C'+(-w)+' '+(-h*.35)+' '+(-w*.6)+' '+(-h*.85)+' 0 '+(-h)+'C'+(w*.6)+' '+(-h*.85)+' '+w+' '+(-h*.35)+' 0 0Z" fill="'+c+'"/>'}
+function maceta(c){return '<path d="M62 142h76l-9 52H71z" fill="'+c+'"/><rect x="56" y="134" width="88" height="15" rx="4" fill="'+c+'"/><rect x="56" y="146" width="88" height="4" fill="#0002"/>'}
+var D={
+ lengua:function(){return hoja(84,138,13,92,-14,O)+hoja(116,138,13,98,13,O)+hoja(100,138,15,122,0,V)+hoja(92,138,9,66,-26,L)+hoja(110,138,9,70,25,L)},
+ mons:function(){var s='';[[-52,86,L],[48,90,V],[-22,112,V],[20,114,O]].forEach(function(a){s+='<g transform="rotate('+a[0]+' 100 138)"><path d="M100 138V'+(138-a[1]*.5)+'" stroke="'+O+'" stroke-width="4"/><path d="M100 '+(138-a[1]*.35)+'c-34-6-34-46 0-62c34 16 34 56 0 62z" fill="'+a[2]+'"/><path d="M74 '+(118-a[1]*.35)+'l18-6M126 '+(118-a[1]*.35)+'l-18-6M78 '+(100-a[1]*.35)+'l15-2M122 '+(100-a[1]*.35)+'l-15-2" stroke="#DDF1E4" stroke-width="5" stroke-linecap="round"/></g>'});return s},
+ cactus:function(){return '<rect x="80" y="44" width="40" height="98" rx="20" fill="'+V+'"/><path d="M80 104H66a12 12 0 0 1-12-12V76" fill="none" stroke="'+V+'" stroke-width="17" stroke-linecap="round"/><path d="M120 92h12a12 12 0 0 0 12-12V66" fill="none" stroke="'+V+'" stroke-width="17" stroke-linecap="round"/><path d="M92 56v76M108 56v76" stroke="'+O+'" stroke-width="2.500" stroke-dasharray="3 9"/><circle cx="100" cy="42" r="9" fill="#F2668B"/>'},
+ suc:function(){var s='';for(var i=0;i<9;i++)s+=hoja(100,132,15,50,-90+i*22.5,i%2?V:L);for(i=0;i<5;i++)s+=hoja(100,132,11,32,-50+i*25,"#B4E0A4");return s},
+ colg:function(){var s='';[[66,1],[82,-1],[118,1],[134,-1]].forEach(function(a,k){for(var i=0;i<5;i++)s+=hoja(a[0]+a[1]*3,146+i*11,7,17,a[1]*(110),k%2?L:V)});for(var i=0;i<7;i++)s+=hoja(100,138,11,46,-72+i*24,i%2?V:L);return s},
+ palma:function(){var s='<path d="M100 138C98 110 102 92 100 70" stroke="#6B4A2B" stroke-width="7" fill="none"/>';for(var i=0;i<9;i++)s+=hoja(100,74,8,60,-108+i*27,i%2?V:L);return s},
+ flor:function(){var s=hoja(84,138,10,58,-28,V)+hoja(116,138,10,58,28,V)+'<path d="M100 138C94 100 112 84 104 50" stroke="'+O+'" stroke-width="4" fill="none"/>';[[104,50],[116,74],[92,84]].forEach(function(p){for(var i=0;i<5;i++)s+='<ellipse cx="'+p[0]+'" cy="'+(p[1]-10)+'" rx="7" ry="11" transform="rotate('+i*72+' '+p[0]+' '+p[1]+')" fill="#F2668B"/>';s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#C9F04D"/>'});return s},
+ hier:function(){var s='';for(var i=0;i<13;i++)s+=hoja(74+i*4.3,138,5,46+((i*37)%34),-30+i*5,i%3?V:L);return s}
+};
+var P=[["Lengua de suegra","Poca luz, riego cada 15 días",38000,"Interior","lengua","#D9633A"],["Monstera","Luz indirecta, riego semanal",65000,"Interior","mons","#0F3D2E"],["Cactus columnar","Sol pleno, casi sin agua",22000,"Suculentas","cactus","#D9633A"],["Roseta verde","Sol de la mañana",14000,"Suculentas","suc","#12241D"],["Poto colgante","Crece rápido, fácil de podar",29000,"Colgantes","colg","#7A8FD6"],["Palma de salón","Sombra, ambiente húmedo",54000,"Interior","palma","#7A8FD6"],["Orquídea rosada","Florece dos veces al año",72000,"Con flor","flor","#12241D"],["Hierbabuena","Para la cocina, riego diario",12000,"Aromáticas","hier","#D9633A"]];
+var C=["Todas","Interior","Suculentas","Colgantes","Con flor","Aromáticas"],cat="Todas",ped={},$=function(i){return document.getElementById(i)},pesos=function(n){return "$"+String(n).replace(/\B(?=(\d{3})+$)/g,".")},limpio=function(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")};
+$("cats").innerHTML=C.map(function(c){return '<button type="button" aria-pressed="'+(c===cat)+'">'+c+'</button>'}).join("");
+$("cats").onclick=function(e){if(e.target.tagName!=="BUTTON")return;cat=e.target.textContent;[].forEach.call($("cats").children,function(b){b.setAttribute("aria-pressed",b===e.target)});pinta()};
+$("q").oninput=pinta;
+function pinta(){var q=limpio($("q").value.trim()),r=P.filter(function(p){return(cat==="Todas"||p[3]===cat)&&limpio(p[0]+" "+p[1]+" "+p[3]).indexOf(q)>-1});
+ $("n").textContent=r.length===1?"1 planta":r.length+" plantas";
+ $("g").innerHTML=r.map(function(p){var i=P.indexOf(p);return '<article class="p"><div class="f"><svg viewBox="0 0 200 200" aria-hidden="true">'+(p[4]==="colg"?maceta(p[5])+D.colg():D[p[4]]()+maceta(p[5]))+'</svg></div><h2>'+p[0]+'</h2><small>'+p[1]+'</small><div class="c">'+pesos(p[2])+'<button class="mas" type="button" data-i="'+i+'" aria-label="Agregar '+p[0]+'">'+(ped[i]?"Agregar ("+ped[i]+")":"Agregar")+'</button></div></article>'}).join("")||'<p class="nada">No encontramos esa planta. Prueba con otra palabra o mira todas las categorías.</p>'}
+$("g").onclick=function(e){var b=e.target.closest(".mas");if(!b)return;var i=b.dataset.i;ped[i]=(ped[i]||0)+1;b.textContent="Agregar ("+ped[i]+")";var n=0,t=0;for(var k in ped){n+=ped[k];t+=ped[k]*P[k][2]}$("t").textContent=(n===1?"1 planta":n+" plantas")+" · "+pesos(t);$("d").textContent="Listo para enviar";$("ir").disabled=false};
+$("ir").onclick=function(){aviso("Ejemplo: se abriría WhatsApp con esta lista: "+Object.keys(ped).map(function(k){return ped[k]+" × "+P[k][0]}).join(", ")+".")};
+(function(){var s="",r=7;function f(x,y){return (x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13)}for(var y=0;y<21;y++)for(var x=0;x<21;x++){r=(r*73+41)%997;if(!f(x,y)&&!(x===7||y===7||x===13&&y<8||y===13&&x<8)&&r%2)s+='<path d="M'+x+' '+y+'h1v1h-1z"/>'}[[0,0],[14,0],[0,14]].forEach(function(p){s+='<path fill-rule="evenodd" d="M'+p[0]+' '+p[1]+'h7v7h-7zM'+(p[0]+1)+' '+(p[1]+1)+'v5h5v-5zM'+(p[0]+2)+' '+(p[1]+2)+'h3v3h-3z"/>'});$("qr").innerHTML=s})();
+pinta();
+</script>
+</body>
+</html>

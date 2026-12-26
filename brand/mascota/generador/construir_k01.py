@@ -27,7 +27,10 @@ boxes={
 }
 OFF=[0,0]
 def trace(mask,s,tol=.5,am=1.15,turd=30):
-    bm=potrace.Bitmap(~mask.astype(bool)); pl=bm.trace(turdsize=turd,alphamax=am,opticurve=True,opttolerance=tol*S/4)
+    pl=None
+    for f_ in (1,.7,.4,0):      # potracer falla en curvas límite: se reintenta con menos simplificación
+        try: pl=potrace.Bitmap(~mask.astype(bool)).trace(turdsize=turd,alphamax=am,opticurve=f_>0,opttolerance=tol*S/4*f_); break
+        except ValueError: pass
     f=lambda p:f"{p.x*s-OFF[0]:.1f} {p.y*s-OFF[1]:.1f}"
     d=''
     for c in pl:
@@ -238,9 +241,100 @@ q=base(torsoL); q.put('body','c',limb((222,268,25),(290,342,28)),JR); finish(q);
 q.put('body','c',limb((290,344,28),(300,276,26),(300,262,25)),(290,350,22,50)); q.put('body','c',limb((286,262,13),(262,248,9)),(296,262,12,22))
 q.done('celular',[('telefono','r',poly2([(281,212),(295,216),(291,231),(277,227)]))])
 
+# ---------- niveles de poder (paquetes) ----------
+# Mismo personaje de cuerpo completo en un lienzo común: cada nivel suma energía y símbolos de su paquete.
+OX,OY,W,H=170,190,730,790; OFF[:]=[OX,OY]; HMAX=600
+yy,xx=np.mgrid[0:int(H*k),0:int(W*k)].astype(np.float32)/k; xx-=OX; yy-=OY
+floor=yy<HMAX; wrap=place(cs['r5w'][1]); headm=np.hypot(xx-HX,yy-HY)<HR
+def ribbon(p0,p1,p2,w0,w1,notch=.12):
+    """Cola de bufanda: curva que se ensancha y termina en punta sesgada, como en la hoja."""
+    t=np.linspace(0,1,40)[:,None]; q=(1-t)**2*np.array(p0)+2*t*(1-t)*np.array(p1)+t*t*np.array(p2)
+    d=np.gradient(q,axis=0); n=np.c_[-d[:,1],d[:,0]]/np.linalg.norm(d,axis=1)[:,None]; w=(w0+(w1-w0)*t)/2
+    a,b=q+n*w,q-n*w; e=d[-1]/np.linalg.norm(d[-1])
+    return poly([*map(tuple,a),tuple(b[-1]+e*w1*.55),*map(tuple,b[::-1])],2)
+def cuerpo(pi,pd,cad=(112,252)):
+    """Torso + dos piernas acampanadas. pi/pd: puntos (x,y) externos e internos del pie."""
+    m=184; torso=poly([(118,232),(170,226),(240,232),(252,268),(cad[1],404),(cad[0],404),(104,276)],6)
+    return smooth(torso|poly([(cad[0],380),(m-1,380),(m-2,404),pi[1],pi[0]],3)|poly([(m-1,380),(cad[1],380),pd[1],pd[0],(m+2,404)],3),2*k)
+def llama(fig,R,alto,per,seed):
+    """Aura: el contorno del personaje se agranda R unidades y se estira hacia arriba en lenguas de ancho `per`."""
+    f_=2; F=fig[::f_,::f_]; D=(ndimage.distance_transform_edt(~F)*f_/k).astype(np.float32); X=xx[::f_,::f_]; Y=yy[::f_,::f_]
+    rng=np.random.default_rng(seed); amp=rng.uniform(.62,1,60); m=np.zeros(F.shape,bool)
+    for t in np.linspace(0,1,34):
+        xs=X+R*.42*np.sin(t*3.6+X/per)*t                       # las lenguas ondulan al subir
+        u=(xs-184)/per+30.5; i=np.clip(np.floor(u).astype(int),0,59); peine=(1-np.abs(2*(u-np.floor(u))-1))
+        lado=1-.45*np.clip(np.abs(xs-184)/330,0,1); h=alto*amp[i]*lado*(.10+.90*peine**1.25)
+        my=((Y+h*t+OY)*k/f_).astype(np.float32); mx=((xs+OX)*k/f_).astype(np.float32)
+        m|=cv2.remap(D,mx,my,cv2.INTER_LINEAR,borderValue=999)<R*(1-t)**.85
+    m=cv2.resize(m.astype(np.uint8),(fig.shape[1],fig.shape[0]),interpolation=cv2.INTER_LINEAR)>0
+    return smooth(m,4.5*k)
+def energia(x,y,s,rot=0):
+    """≠ de energía (relleno), centrado en x,y."""
+    R=lambda px_,py_:(x+s*(px_*np.cos(rot)-py_*np.sin(rot)),y+s*(px_*np.sin(rot)+py_*np.cos(rot)))
+    return poly2([R(-1,-.42),R(.12,-.42),R(.34,-.9),R(.62,-.9),R(.40,-.42),R(1,-.42),R(1,-.1),R(.25,-.1),R(.16,.1),R(1,.1),R(1,.42),R(.02,.42),R(-.2,.9),R(-.48,.9),R(-.26,.42),R(-1,.42),R(-1,.1),R(-.12,.1),R(-.03,-.1),R(-1,-.1)])
+rr=lambda x,y,w,h,r=6: f"M{x+r:.1f} {y:.1f}h{w-2*r:.1f}a{r} {r} 0 0 1 {r} {r}v{h-2*r:.1f}a{r} {r} 0 0 1 -{r} {r}h-{w-2*r:.1f}a{r} {r} 0 0 1 -{r} -{r}v-{h-2*r:.1f}a{r} {r} 0 0 1 {r} -{r}z"
+rayo=lambda x,y,s: poly2([(x+.30*s,y-s),(x-.42*s,y+.12*s),(x-.04*s,y+.12*s),(x-.26*s,y+s),(x+.46*s,y-.18*s),(x+.08*s,y-.18*s)])
+elipse=lambda x,y,a,b: f"M{x-a} {y}a{a} {b} 0 1 0 {2*a} 0a{a} {b} 0 1 0 -{2*a} 0z"
+nivel={}
+def armar(n,cuerpo_,brazos,colas,delante=(),detras=(),aura=(),sube=0):
+    q=Paint(); q.put('body','c',cuerpo_)
+    for m,j in brazos: q.put('body','c',m,j)
+    q.put('head','c',headm); q.put('wrap','r',wrap)
+    fig_=headm|wrap
+    for L_ in q.l: fig_=fig_|L_['m']
+    fig_=close(fig_[::4,::4],14*k/4).astype(np.uint8); fig_=cv2.resize(fig_,(xx.shape[1],xx.shape[0]))>0
+    global tail; tail=np.zeros(xx.shape,bool); q.done(n)
+    L=[dict(part=a,col=c,d=trace(llama(fig_,*m),1/k,tol=1.6)) for a,c,m in aura]+[dict(part=a,col=c,d=d) for a,c,d in detras]
+    fig=[]
+    for a,m in colas: fig.append(dict(part=a,col='r',d=trace(smooth(m,.7*k),1/k,tol=.9)))
+    fig+=[l for l in P[n].lay if l['part']!='tail' and l['d']]
+    P[n].lay=[l for l in L if l['part'] in('sombra','anillo')]+[dict(part='<fig>',col='',d='')]+[l for l in L if l['part'] not in('sombra','anillo')]+fig+[dict(part='</fig>',col='',d='')]+[dict(part=a,col=c,d=d) for a,c,d in delante]
+    nivel[n]=sube
+def mano(x,y,dx,r=23): return limb((x,y,r),(x+.1,y,r))|limb((x-dx*8,y,15),(x-dx*24,y-22,9))
+BI,BD=(142,262,20,80),(226,262,20,80)
+
+# 1 · Emprendedor: enciende la primera chispa
+armar('nivel1',cuerpo(((84,590),(172,590)),((196,590),(284,590))),
+ [(limb((142,268,24),(108,336,24),(98,398,22)),BI),(limb((226,268,24),(292,330,25),(352,296,23))|mano(352,296,1),BD)],
+ [('tail2',ribbon((112,238),(84,290),(62,372),26,40)),('tail',ribbon((108,236),(66,278),(28,336),24,38))],
+ delante=[('o1','e',energia(362,226,24,-.05))],detras=[('sombra','sh',elipse(184,592,150,11))])
+# 2 · Impulso: carga energía y conecta redes
+armar('nivel2',cuerpo(((44,590),(140,590)),((228,590),(326,590))),
+ [(limb((144,266,25),(66,318,27),(88,388,28)),(142,258,20,80)),(limb((226,266,25),(304,318,27),(282,388,28)),(228,258,20,80))],
+ [('tail2',ribbon((112,240),(40,262),(-34,330),26,46)),('tail',ribbon((110,234),(30,222),(-62,238),26,48))],
+ aura=[('llama1','a1',(40,120,74,3)),('llama2','a2',(22,80,62,8))],
+ detras=[('sombra','sh',elipse(184,592,190,13))],
+ delante=[('o1','n',"M362 96h64a12 12 0 0 1 12 12v36a12 12 0 0 1-12 12h-34l-18 18v-18h-12a12 12 0 0 1-12-12v-36a12 12 0 0 1 12-12z"),('o1','c',circ(376,126,4.5)+circ(394,126,4.5)+circ(412,126,4.5)),
+  ('o2','p',"M-26 128c-26-18-32-34-20-44c10-8 20 0 20 7c0-7 10-15 20-7c12 10 6 26-20 44z"),('o3','e',energia(398,262,21,.12))])
+# 3 · Catálogo: levita y hace orbitar los productos
+def ficha(cl,x,y,r,ic,col):
+    c,s_=np.cos(r),np.sin(r); R=lambda a,b:(x+a*c-b*s_,y+a*s_+b*c); q=lambda *p:poly2([R(*i) for i in p])
+    f=[(cl,'n',q((-33,-42),(33,-42),(33,42),(-33,42))),(cl,'x',q((-25,-34),(25,-34),(25,10),(-25,10))),(cl,'c',q((-25,18),(12,18),(12,23),(-25,23))+q((-25,29),(-2,29),(-2,34),(-25,34)))]
+    ico={'planta':[q((-3,6),(3,6),(3,-10),(-3,-10)),q((-2,-8),(-18,-16),(-16,-28),(-2,-18)),q((2,-8),(18,-16),(16,-28),(2,-18))],'taza':[q((-14,-22),(10,-22),(7,4),(-11,4)),q((11,-18),(19,-18),(17,-5),(9,-5))],'bolso':[q((-17,-14),(17,-14),(14,5),(-14,5)),q((-9,-17),(-9,-28),(9,-28),(9,-17),(5,-17),(5,-24),(-5,-24),(-5,-17))]}[ic]
+    return f+[(cl,col,d) for d in ico]
+def qr(cl,x,y,s=7):
+    g=["11101","10100","11011","00101","10111"]; return [(cl,'c',rr(x-3*s,y-3*s,6*s,6*s,5)),(cl,'K',''.join(poly2([(x+(i-2.5)*s,y+(j-2.5)*s),(x+(i-1.5)*s,y+(j-2.5)*s),(x+(i-1.5)*s,y+(j-1.5)*s),(x+(i-2.5)*s,y+(j-1.5)*s)]) for j,r in enumerate(g) for i,c in enumerate(r) if c=='1'))]
+armar('nivel3',cuerpo(((102,576),(172,590)),((190,568),(262,548)),(114,250)),
+ [(limb((144,266,24),(58,298,25),(-14,246,23))|mano(-14,246,-1),(142,258,20,80)),(limb((226,266,24),(312,298,25),(384,246,23))|mano(384,246,1),(228,258,20,80))],
+ [('tail2',ribbon((114,242),(44,318),(-46,356),28,52)),('tail',ribbon((110,236),(20,280),(-88,262),28,54))],
+ aura=[('llama1','a1',(58,150,84,5)),('llama2','a2',(34,104,70,12))],
+ detras=[('sombra','sh',elipse(184,640-46,120,9)),('anillo','ri',elipse(184,470,300,62))],
+ delante=ficha('o1',-82,150,-.18,'planta','e')+ficha('o2',452,140,.16,'taza','p')+ficha('o3',430,372,-.1,'bolso','e')+qr('o1b',-88,398)+[('anillo2','ri',"M-116 470a300 62 0 0 0 600 0")],sube=46)
+# 4 · Web Completa: poder máximo, comanda un sitio entero
+def ventana(cl,x,y,w,h,r):
+    c,s_=np.cos(r),np.sin(r); R=lambda a,b:(x+a*c-b*s_,y+a*s_+b*c); q=lambda a,b,cc,d:poly2([R(a,b),R(cc,b),R(cc,d),R(a,d)]); a,b=w/2,h/2
+    return [(cl,'n',q(-a,-b,a,b)),(cl,'p',q(-a+7,-b+7,-a+13,-b+13)),(cl,'e',q(-a+18,-b+7,-a+24,-b+13)),(cl,'x',q(-a+7,-b+20,a-7,-b+20+h*.34)),(cl,'c',q(-a+7,b-18,-a+w*.38,b-8)+q(-a+w*.45,b-18,a-7,b-8))]
+halo=''.join(poly2([(HX+np.cos(t)*r1-np.sin(t)*wd,HY+np.sin(t)*r1+np.cos(t)*wd),(HX+np.cos(t)*r2,HY+np.sin(t)*r2),(HX+np.cos(t)*r1+np.sin(t)*wd,HY+np.sin(t)*r1-np.cos(t)*wd)]) for t in np.linspace(-np.pi*1.08,.08*np.pi,13) for r1,r2,wd in [(116,190 if round((t+np.pi*1.08)/(np.pi*1.16)*12)%2==0 else 158,13)])
+armar('nivel4',cuerpo(((96,572),(164,592)),((196,556),(276,520)),(114,250)),
+ [(limb((144,266,25),(60,326,26),(-22,344,24))|mano(-22,344,-1),(142,258,20,80)),(limb((226,266,25),(322,222,26),(366,112,26))|limb((362,120,17),(340,92,10)),(228,258,20,80))],
+ [('tail3',ribbon((240,236),(372,330),(462,300),30,74)),('tail4',ribbon((240,244),(330,400),(452,440),28,66)),('tail2',ribbon((116,244),(24,392),(-78,430),30,70)),('tail',ribbon((110,234),(0,250),(-98,208),30,76))],
+ aura=[('llama1','a1',(82,166,92,7)),('llama2','a2',(54,145,80,21)),('llama3','a3',(29,96,66,4))],
+ detras=[('sombra','sh',elipse(184,594,110,8)),('halo','e',halo)],
+ delante=[('nucleo','e',energia(382,16,46,-.08))]+ventana('o1',-92,62,122,88,-.14)+ventana('o2',478,196,112,82,.13)+ventana('o3',-84,512,104,76,.1)+[('b1','e',rayo(68,-62,42)),('b2','e',rayo(486,58,32)),('b1','p',rayo(452,520,40)),('b2','p',rayo(-128,290,28))],sube=54)
+
 # ---------- exportar ----------
 LABEL={'saludo':'Saludando','frente':'De frente','perfil':'De perfil','espalda':'De espalda','sentado':'Sentada','laptop':'En la laptop','pensando':'Pensando','relajado':'Relajada','leyendo':'Leyendo','durmiendo':'Durmiendo',
- 'celebrar':'Celebrando','senalar':'Señalando','idea':'¡Idea!','pulgar':'Pulgar arriba','encogido':'¿Y ahora?','cruzado':'Brazos cruzados','corazon':'Con cariño','cafe':'Con café','celular':'En el celular','gamer':'Jugando'}
+ 'celebrar':'Celebrando','senalar':'Señalando','idea':'¡Idea!','pulgar':'Pulgar arriba','encogido':'¿Y ahora?','cruzado':'Brazos cruzados','corazon':'Con cariño','cafe':'Con café','celular':'En el celular','gamer':'Jugando','nivel1':'Nivel 1 · Chispa','nivel2':'Nivel 2 · Impulso','nivel3':'Nivel 3 · Órbita','nivel4':'Nivel 4 · Poder total'}
 FILL={'c':'#E6D8D1','r':'url(#g)','k':'#0B0B0B','n':'#0B0B0B','f':'#3F0910','g':'#B8F23B','r2':'#FF5A55'}
 RIGHT_TAIL={'perfil','espalda','relajado'}
 CSS=("g{transform-box:fill-box}"
@@ -262,8 +356,37 @@ def bounds(p,sw):
         if L['part']=='head': x,y,r=p.headc; X+=[x-r,x+r]; Y+=[y-r,y+r]; continue
         n=[float(v) for v in re.findall(r'-?\d+\.?\d*',re.sub(r'A[^A-Z]*','',L['d']))]; X+=n[::2]; Y+=n[1::2]
     m=sw/2+6; return min(X)-m,min(Y)-m-.03*(max(Y)-min(Y)),max(X)+m,max(Y)      # abajo sin margen: se apoya en el borde
+TONO={'nivel1':('#A6A6A6','#D9D4CD','#8a8a8a'),'nivel2':('#C4252F','#FF5A55','#FFB3A6'),'nivel3':('#5E8A12','#B8F23B','#E6FF9E'),'nivel4':('#8E1220','#E0303C','#FF8A5C')}
+def exportar_nivel(n,p):
+    a,b,c3=TONO[n]; F={**FILL,'a1':'url(#a1)','a2':'url(#a2)','a3':'url(#a3)','e':'#B8F23B' if n!='nivel1' else '#E9E4DD','p':'#FF5A55','x':'#2b2b2b','K':'#0B0B0B','sh':'#000','ri':'none'}
+    g=''; cur=None
+    for L in p.lay:
+        t=L['part']
+        if t in('<fig>','</fig>'):
+            g+='</g>' if cur else ''; cur=None; g+='<g class="lev">' if t=='<fig>' else '</g>'; continue
+        if t!=cur: g+=('</g>' if cur else '')+f'<g class="{t}">'; cur=t
+        c=L['col']; st=' stroke="#0B0B0B"'
+        if c in('f','a1','a2','a3','sh','x','K') or t=='patch' or (c in 'cep' and t[0]=='o' and n!='nivel1' and not (n=='nivel2' and t in('o2','o3'))): st=''
+        if c=='n': st=' stroke="#E6D8D1" stroke-width="5"'
+        if c=='ri': st=f' stroke="{b}" stroke-width="4" opacity=".75"'
+        if t=='halo': st=''
+        g+=f'<path d="{L["d"]}" fill="{F[c]}"{st}/>'
+    g+='</g>' if cur else ''; y=nivel[n]
+    css=("g{transform-box:fill-box}.f{transform-origin:50% 100%;animation:b 3.4s ease-in-out infinite}@keyframes b{50%{transform:scaleY(1.012)}}"
+     ".head{transform-origin:50% 115%;animation:h 5s ease-in-out infinite}@keyframes h{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.2deg)}}"
+     ".tail,.tail2{transform-origin:100% 30%;animation:t 2.6s ease-in-out infinite}.tail2{animation-delay:-.8s}.tail3,.tail4{transform-origin:0 30%;animation:t 2.6s ease-in-out -.4s infinite reverse}.tail4{animation-delay:-1.2s}@keyframes t{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(3.5deg)}}"
+     f".lev{{animation:v 3.8s ease-in-out infinite;transform:translateY(-{y}px)}}@keyframes v{{0%,100%{{transform:translateY(-{y}px)}}50%{{transform:translateY(-{y+(14 if y else 0)}px)}}}}"
+     ".llama1,.llama2,.llama3{transform-origin:50% 100%;animation:l 1.9s ease-in-out infinite}.llama1{opacity:.42}.llama2{opacity:.5;animation-duration:1.5s;animation-delay:-.6s}.llama3{opacity:.5;animation-duration:1.2s}@keyframes l{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(1.025,.97) skewX(1.2deg)}65%{transform:scale(.98,1.045) skewX(-1.2deg)}}"
+     ".sombra{opacity:.5}.o1,.o2,.o3,.o1b{animation:o 3.6s ease-in-out infinite}.o2{animation-delay:-1.2s}.o3{animation-delay:-2.4s}.o1b{animation-delay:-1.8s}@keyframes o{50%{transform:translateY(-14px) rotate(3deg)}}.o1,.o2,.o3,.o1b{transform-origin:50% 50%}"
+     ".nucleo,.halo{transform-origin:50% 50%;animation:n 1.6s ease-in-out infinite}.halo{transform-origin:50% 100%;opacity:.95}@keyframes n{50%{transform:scale(1.07)}}.b1,.b2{animation:q 2.2s ease-in-out infinite}.b2{animation-delay:-1.1s}@keyframes q{0%,100%{opacity:.25}50%{opacity:1}}"
+     "@media (prefers-reduced-motion:reduce){*{animation:none!important}}")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-165 -170 720 780" width="720" height="780"><title>K-01 — {LABEL[n]}</title><style>{css}</style>'
+      '<defs><linearGradient id="g" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#8A1723"/><stop offset="1" stop-color="#5A0D16"/></linearGradient>'
+      +''.join(f'<linearGradient id="a{i+1}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c}" stop-opacity=".95"/><stop offset=".55" stop-color="{c}" stop-opacity=".6"/><stop offset="1" stop-color="{c}" stop-opacity=".08"/></linearGradient>' for i,c in enumerate((a,b,c3)))+'</defs>'
+      f'<g stroke-width="11" stroke-linejoin="round" style="paint-order:stroke">{g}</g></svg>')
 out=REPO/'public/assets/mascota/k01'; out.mkdir(parents=True,exist_ok=True); size={}
 for n,p in P.items():
+    if n in nivel: (out/f'{n}.svg').write_text(exportar_nivel(n,p),encoding='utf-8'); size[n]=(720,780); print(n,'nivel'); continue
     sw=20 if n=='sentado' else 11
     x0,y0,x1,y1=bounds(p,sw); w,h=x1-x0,y1-y0; g=''; cur=None
     for L in p.lay:

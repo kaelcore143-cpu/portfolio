@@ -22,6 +22,10 @@ export const K01_POSES = {
   cafe: { label: "Con café", w: 320, h: 394 },
   celular: { label: "En el celular", w: 333, h: 394 },
   gamer: { label: "Jugando", w: 327, h: 394 },
+  nivel1: { label: "Nivel 1 · Chispa", w: 720, h: 780 },
+  nivel2: { label: "Nivel 2 · Impulso", w: 720, h: 780 },
+  nivel3: { label: "Nivel 3 · Órbita", w: 720, h: 780 },
+  nivel4: { label: "Nivel 4 · Poder total", w: 720, h: 780 },
 } as const;
 
 export type MascotPose = keyof typeof K01_POSES;
