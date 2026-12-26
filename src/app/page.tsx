@@ -105,7 +105,7 @@ export default function HomePage() {
       <section id="services" className="section section--alt section--compact" aria-label="Servicios">
         <div className="section-inner">
           <div className="services-compact-head reveal">
-            <Pose name="pensando" className="section-pose section-pose--inline" />
+            <Pose name="idea" className="section-pose section-pose--inline" />
             <div>
               <span className="section-index">(003) — Lo que hago</span>
               <h2 className="section-title">Servicios</h2>
@@ -166,7 +166,7 @@ export default function HomePage() {
       {/* ══════════ 006 · TESTIMONIOS + PREGUNTAS ══════════ */}
       <section id="faq" className="section" aria-label="Testimonios y preguntas frecuentes">
         <div className="section-inner">
-          <SectionHeading index="(006) — Antes de escribirme" title="Lo que dicen" accent="y lo que preguntan" pose="saludo" />
+          <SectionHeading index="(006) — Antes de escribirme" title="Lo que dicen" accent="y lo que preguntan" pose="corazon" />
           <div className="duo">
             <div id="testimonials" className="duo-col">
               <h3 className="duo-title mono">Testimonios</h3>

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { MascotPose } from "@/content/types";
+import { K01_POSES, type MascotPose } from "./mascot/k01-data";
 
 /* ============================================================
    Piezas de marca: símbolo ≠ con estilo glitch, wordmark y mascota.
@@ -76,34 +76,33 @@ export function Mascot({
   return <span className={cls} role="img" aria-label={label} style={{ ["--mascot-h" as string]: `${size}px`, ...style }} />;
 }
 
-/** Tamaño real de cada pose (px), para reservar espacio y evitar saltos. */
-const POSE_SIZE: Record<MascotPose, [number, number]> = {
-  durmiendo: [198, 148],
-  espalda: [130, 304],
-  frente: [143, 304],
-  laptop: [212, 165],
-  leyendo: [193, 196],
-  pensando: [157, 162],
-  perfil: [107, 304],
-  relajado: [176, 167],
-  saludo: [198, 196],
-};
-
 /**
- * Mascota K-01 en una pose fija (recortada de brand/mascota/Hoja_de_diseno_K-01.png).
- * Decorativa: el texto de la sección ya dice lo mismo, así que no se anuncia.
+ * Mascota K-01 en SVG, vectorizada de brand/mascota/Hoja_de_diseno_K-01.png.
+ * Cada archivo trae su propia animación (bufanda, cabeza, brazo…) y la apaga
+ * con prefers-reduced-motion. Decorativa por defecto; con `label` se anuncia.
  */
-export function Pose({ name, className, eager = false }: { name: MascotPose; className?: string; eager?: boolean }) {
-  const [w, h] = POSE_SIZE[name];
+export function Pose({
+  name,
+  className,
+  eager = false,
+  label,
+}: {
+  name: MascotPose;
+  className?: string;
+  eager?: boolean;
+  label?: string;
+}) {
+  const { w, h } = K01_POSES[name];
   return (
     <img
-      src={`/assets/mascota/poses/${name}.webp`}
-      alt=""
-      aria-hidden="true"
+      src={`/assets/mascota/k01/${name}.svg`}
+      alt={label ?? ""}
+      aria-hidden={label ? undefined : true}
       width={w}
       height={h}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
+      draggable={false}
       className={["pose", `pose--${name}`, className ?? ""].filter(Boolean).join(" ")}
     />
   );

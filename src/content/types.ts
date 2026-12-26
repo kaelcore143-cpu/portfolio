@@ -1,14 +1,6 @@
-/** Poses de la mascota K-01 (archivos en public/assets/mascota/poses/). */
-export type MascotPose =
-  | "frente"
-  | "perfil"
-  | "espalda"
-  | "laptop"
-  | "pensando"
-  | "relajado"
-  | "durmiendo"
-  | "leyendo"
-  | "saludo";
+import type { MascotPose } from "@/components/mascot/k01-data";
+
+export type { MascotPose };
 
 /* Tipos del contenido del sitio.
    Cualquier campo obligatorio que falte hace fallar el build
