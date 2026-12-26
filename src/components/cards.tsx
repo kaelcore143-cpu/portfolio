@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { Pack, Project, Service } from "@/content/types";
+import { asset } from "@/lib/asset";
+import { Pose } from "./brand";
 import { Icon } from "./Icon";
 import { ProjectImage } from "./ProjectImage";
 import { WaLink } from "./WaLink";
@@ -30,6 +32,12 @@ export function ServiceCard({ service: s, detailed = false }: { service: Service
           Cotizar <Icon name="arrow-right" />
         </WaLink>
       ) : null}
+      {detailed && s.art ? (
+        <div className="service-art" aria-hidden="true">
+          <img src={asset(s.art.image)} alt="" width={s.art.w} height={s.art.h} loading="lazy" decoding="async" className="service-art-screen" />
+          <Pose name={s.art.pose} className="service-art-pose" />
+        </div>
+      ) : null}
     </article>
   );
 }
@@ -37,9 +45,9 @@ export function ServiceCard({ service: s, detailed = false }: { service: Service
 /** Tarjeta de proyecto (masonry). Enlaza a la página del caso. */
 export function ProjectCard({ project: p }: { project: Project }) {
   return (
-    <article className="masonry-item reveal">
+    <article className="masonry-item project-card fx-spot fx-tilt reveal">
       <Link href={`/proyectos/${p.slug}/`} className="masonry-media" tabIndex={-1} aria-hidden="true">
-        <ProjectImage src={p.image} alt={p.alt} aspect={p.aspect} />
+        <ProjectImage src={p.image} alt={p.alt} aspect="16/10" />
       </Link>
       <div className="project-body">
         <div className="project-meta">
@@ -75,6 +83,22 @@ export function ProjectCard({ project: p }: { project: Project }) {
   );
 }
 
+/** Medidor de poder del paquete: 4 segmentos, uno por nivel. */
+export function PowerMeter({ pack }: { pack: Pack }) {
+  return (
+    <span className="power" role="img" aria-label={`Nivel de poder ${pack.level} de 4`}>
+      <span className="power-label mono" aria-hidden="true">
+        Poder {pack.level}/4
+      </span>
+      <span className="power-bar" aria-hidden="true">
+        {[1, 2, 3, 4].map((n) => (
+          <i key={n} className={n <= pack.level ? "is-on" : undefined} />
+        ))}
+      </span>
+    </span>
+  );
+}
+
 /** Precio con la marca de "aproximado" siempre visible. */
 export function PackPrice({ pack, size = "lg" }: { pack: Pack; size?: "lg" | "sm" }) {
   return (
@@ -91,9 +115,10 @@ export function PackPrice({ pack, size = "lg" }: { pack: Pack; size?: "lg" | "sm
 
 export function PackCard({ pack, featured = false }: { pack: Pack; featured?: boolean }) {
   return (
-    <article className={featured ? "pack-card pack-card--featured reveal" : "pack-card reveal"} id={pack.id}>
+    <article className={featured ? "pack-card pack-card--featured fx-spot reveal" : "pack-card fx-spot reveal"} id={pack.id} data-pack={pack.id}>
       {featured ? <span className="pack-flag mono">Recomendado</span> : null}
-      <span className="pack-number mono">{pack.number} /</span>
+      <Pose name={pack.pose} className="pack-pose" />
+      <PowerMeter pack={pack} />
       <h3 className="pack-name">{pack.name}</h3>
       <p className="pack-tagline">{pack.tagline}</p>
       <PackPrice pack={pack} />
@@ -107,9 +132,54 @@ export function PackCard({ pack, featured = false }: { pack: Pack; featured?: bo
           </li>
         ))}
       </ul>
-      <WaLink message={pack.waMessage} className={featured ? "btn btn-primary pack-cta" : "btn btn-ghost pack-cta"}>
-        <Icon name="whatsapp" /> {pack.ctaLabel}
-      </WaLink>
+      <Link href={`/paquetes/${pack.id}/`} className={featured ? "btn btn-primary pack-cta" : "btn btn-ghost pack-cta"}>
+        Ver y probar ejemplo <Icon name="arrow-right" />
+      </Link>
     </article>
+  );
+}
+
+/** Tarjeta de paquete para la home: precio arriba, 3 puntos clave,
+    toda la tarjeta enlaza a la página del paquete. */
+export function PackTeaser({ pack }: { pack: Pack }) {
+  return (
+    <Link
+      href={`/paquetes/${pack.id}/`}
+      className={pack.featured ? "pack-teaser pack-teaser--featured fx-spot fx-tilt reveal" : "pack-teaser fx-spot fx-tilt reveal"}
+      data-pack={pack.id}
+    >
+      {pack.featured ? <span className="pack-flag mono">Recomendado</span> : null}
+      <Pose name={pack.pose} className="pack-pose" />
+      <PowerMeter pack={pack} />
+      <PackPrice pack={pack} />
+      <span className="pack-teaser-name">{pack.name}</span>
+      <span className="pack-teaser-tagline">{pack.tagline}</span>
+      <ul className="pack-teaser-list">
+        {pack.highlights.map((h) => (
+          <li key={h}>
+            <Icon name="check" /> {h}
+          </li>
+        ))}
+      </ul>
+      <span className="pack-teaser-more mono">
+        Ver paquete y ejemplo <Icon name="arrow-right" />
+      </span>
+    </Link>
+  );
+}
+
+/** Franja "Todos incluyen: …". */
+export function PackIncludesStrip({ items }: { items: string[] }) {
+  return (
+    <div className="pack-includes-strip reveal">
+      <span className="mono">Todos incluyen</span>
+      <ul>
+        {items.map((i) => (
+          <li key={i}>
+            <Icon name="check" /> {i}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

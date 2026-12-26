@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { brand, contact, nav } from "@/content/site";
 import { waLink, waProps } from "@/lib/whatsapp";
+import { GlitchMark } from "./brand";
 
 /** Barra de navegación fija con menú móvil (Escape y clic fuera cierran). */
 export function SiteHeader() {
@@ -43,7 +44,7 @@ export function SiteHeader() {
   return (
     <nav className="site-nav" aria-label="Navegación principal">
       <Link href="/" className="nav-logo">
-        <img src="/assets/logo-kael-core-light.svg" alt="" width={34} height={34} aria-hidden="true" />
+        <GlitchMark className="nav-mark" />
         <span>{brand.name}</span>
       </Link>
       <ul ref={listRef} id="navLinks" className={open ? "nav-links open" : "nav-links"}>

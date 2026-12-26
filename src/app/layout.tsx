@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/JsonLd";
+import { Juice } from "@/components/Juice";
 import { PageEffects } from "@/components/PageEffects";
 import { SafeBoundary } from "@/components/SafeBoundary";
 import { SiteFooter, WhatsAppFloat } from "@/components/SiteFooter";
@@ -31,7 +32,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es" className={fontVariables} suppressHydrationWarning>
+    <html lang="es" className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOT }} />
         <JsonLd data={siteJsonLd()} />
@@ -42,6 +43,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <SafeBoundary>
           <PageEffects />
+        </SafeBoundary>
+        <SafeBoundary>
+          <Juice />
         </SafeBoundary>
         <div className="grain" aria-hidden="true" />
         <SiteHeader />

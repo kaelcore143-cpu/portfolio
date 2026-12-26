@@ -24,12 +24,13 @@ export default function ServiciosPage() {
         accent="≠ convencionales"
         lead="Cada servicio tiene entregables definidos desde la propuesta: sabes qué recibes antes de empezar. Si no ves lo que necesitas, escríbeme y lo armamos a medida."
         crumbs={[{ label: "Servicios" }]}
+        pose="pensando"
       />
 
       <section className="section section--tight" aria-label="Lista de servicios">
         <div className="section-inner">
           {services.length ? (
-            <div className="services-grid">
+            <div className="services-grid services-grid--detailed">
               {services.map((s) => (
                 <ServiceCard key={s.number} service={s} detailed />
               ))}
@@ -50,7 +51,7 @@ export default function ServiciosPage() {
 
       <section className="section" aria-label="Proceso de contratación">
         <div className="section-inner">
-          <SectionHeading index="(002) — Cómo trabajamos" title="De la consulta" accent="a la entrega" />
+          <SectionHeading index="(002) — Cómo trabajamos" title="De la consulta" accent="a la entrega" pose="leyendo" />
           <ProcessGrid steps={process} />
         </div>
       </section>

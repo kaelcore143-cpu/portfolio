@@ -65,6 +65,7 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
         title={p.title}
         lead={p.description}
         crumbs={[{ label: "Proyectos", href: "/proyectos/" }, { label: p.title }]}
+        pose="pulgar"
       >
         <div className="tags page-hero-tags">
           {p.tags.map((t) => (
@@ -118,13 +119,13 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
 
           {projects.length > 1 ? (
             <nav className="case-nav reveal" aria-label="Otros proyectos">
-              <Link href={`/proyectos/${prev.slug}/`} className="case-nav-link">
+              <Link href={`/proyectos/${prev.slug}/`} className="case-nav-link fx-spot">
                 <span className="mono">
                   <Icon name="arrow-left" /> Anterior
                 </span>
                 <span className="case-nav-title">{prev.title}</span>
               </Link>
-              <Link href={`/proyectos/${next.slug}/`} className="case-nav-link case-nav-link--next">
+              <Link href={`/proyectos/${next.slug}/`} className="case-nav-link case-nav-link--next fx-spot">
                 <span className="mono">
                   Siguiente <Icon name="arrow-right" />
                 </span>

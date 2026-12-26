@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dulce Nube — ejemplo del paquete Emprendedor</title>
+<style>
+@font-face{font-family:Fredoka;src:url(../fonts/fredoka.woff2);font-weight:300 700;font-display:swap}
+:root{--cielo:#D5E8FB;--cielo2:#EEF6FE;--cereza:#C21F4A;--cereza2:#9C1238;--noche:#1D2B4F;--mora:#5B6A93;--blanco:#fff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:Fredoka,system-ui,sans-serif;color:var(--noche);background:var(--blanco);line-height:1.55;font-size:17px}
+a{color:inherit}.w{max-width:1080px;margin:auto;padding:0 24px}
+header{background:var(--cielo);position:sticky;top:0;z-index:5}
+header .w{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font-weight:700;font-size:25px;color:var(--cereza);text-decoration:none}
+.btn{display:inline-block;background:var(--cereza);color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:99px;transition:transform .2s,background .2s}
+.btn:hover{background:var(--cereza2);transform:translateY(-2px)}.btn.s{padding:9px 18px;font-size:15px}
+.hero{background:var(--cielo);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:24px;padding-top:36px}
+h1{font-size:clamp(42px,6.4vw,76px);line-height:1;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.hero p{margin:20px 0 28px;font-size:20px;max-width:32ch;color:#33446f}
+.hero .w>div{padding-bottom:84px}.torta{align-self:end;width:100%;display:block;margin-bottom:-6px}
+.nube{display:block;width:100%;height:46px;margin-top:-45px;position:relative;color:#fff}
+section{padding:72px 0}h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:600;letter-spacing:-.01em;margin-bottom:32px;text-wrap:balance}
+.cosas{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cosa{border-radius:26px;padding:26px;background:var(--cielo2)}.cosa svg{height:120px;display:block;margin:0 auto 18px}
+.cosa h3{font-size:22px;font-weight:600}.cosa p{color:var(--mora)}
+.pasos{background:var(--cereza);color:#fff}.pasos ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.pasos b{display:block;font-size:22px;font-weight:600;margin-bottom:4px}.pasos li{border-top:3px solid #ffffff55;padding-top:16px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.info dl{display:grid;gap:14px}.info dt{color:var(--mora);font-size:15px}.info dd{margin:0;font-size:20px;font-weight:500}
+.cierre{background:var(--cielo);border-radius:30px;padding:38px}.cierre p{margin:8px 0 22px;color:#33446f}
+.cierre h2{margin:0}footer{padding:26px 0 34px;color:var(--mora);font-size:14px}
+@media(max-width:760px){.hero .w>div{padding-bottom:0}.hero .w,.info{grid-template-columns:1fr}.cosas,.pasos ol{grid-template-columns:1fr}section{padding:52px 0}.cosa{display:grid;grid-template-columns:90px 1fr;column-gap:18px;align-items:center;padding:18px}.cosa svg{height:84px;margin:0;grid-row:span 2}.cosa h3{align-self:end}.cosa p{align-self:start}}
+@media(prefers-reduced-motion:no-preference){.flota{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-8px)}}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="#inicio">Dulce Nube</a><a class="btn s" href="#" data-aviso="Ejemplo: aquí se abriría WhatsApp con el mensaje ya escrito.">Pedir por WhatsApp</a></div></header>
+<main id="inicio">
+<div class="hero"><div class="w">
+  <div><h1>Tortas que se acaban primero</h1><p>Pastelería por encargo en Medellín. Horneamos el mismo día y te la llevamos a la puerta.</p><a class="btn" href="#" data-aviso="Ejemplo: aquí se abriría WhatsApp con el mensaje ya escrito.">Encargar mi torta</a></div>
+  <svg class="torta" viewBox="0 0 520 430" role="img" aria-label="Ilustración de una torta de cerezas de tres pisos"><path d="M60 384h400l-24 18H84z" fill="#fff"/><rect x="92" y="278" width="336" height="108" rx="14" fill="#F7B9C9"/><path d="M92 300c0-16 8-24 24-24h288c16 0 24 8 24 24v14c-14 26-30 26-42 4-12 34-34 34-46 0-12 22-34 22-46 0-12 38-36 38-48 0-12 22-32 22-44 0-12 32-34 32-46 0-12 24-50 24-64-4z" fill="#fff"/><rect x="142" y="176" width="236" height="102" rx="12" fill="#C21F4A"/><path d="M142 196c0-14 6-20 20-20h196c14 0 20 6 20 20v10c-12 22-26 22-36 2-10 28-30 28-40 0-10 20-30 20-40 0-10 30-30 30-40 0-12 20-68 18-80-12z" fill="#FDE3EA"/><rect x="188" y="92" width="144" height="86" rx="11" fill="#F7B9C9"/><path d="M188 110c0-12 5-18 18-18h108c13 0 18 6 18 18v8c-10 18-22 18-32 2-10 24-28 24-38 0-12 18-62 16-74-10z" fill="#fff"/><g class="flota"><path d="M262 66c4-28 22-44 44-50" fill="none" stroke="#2F6B45" stroke-width="6" stroke-linecap="round"/><circle cx="258" cy="76" r="21" fill="#C21F4A"/><circle cx="251" cy="69" r="6" fill="#fff" opacity=".75"/></g><g fill="#C21F4A"><circle cx="122" cy="268" r="13"/><circle cx="398" cy="268" r="13"/><circle cx="166" cy="168" r="11"/><circle cx="354" cy="168" r="11"/></g><g fill="#1D2B4F" opacity=".85"><circle cx="150" cy="352" r="4"/><circle cx="214" cy="362" r="4"/><circle cx="286" cy="352" r="4"/><circle cx="352" cy="362" r="4"/></g></svg>
+</div></div>
+<svg class="nube" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 46V26c40-26 110-26 150 0 40-30 120-30 160 0 36-22 96-22 130 0 44-32 130-32 174 0 36-24 100-24 136 0 40-28 116-28 156 0 40-24 108-24 148 0 40-26 106-26 146 0v20z"/></svg>
+<section><div class="w"><h2>Lo que sale del horno</h2><div class="cosas">
+  <article class="cosa"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="58" width="92" height="46" rx="8" fill="#F7B9C9"/><path d="M14 66c0-8 4-12 12-12h68c8 0 12 4 12 12-8 18-20 18-28 4-8 20-24 20-32 0-8 14-26 12-32-4z" fill="#C21F4A"/><circle cx="60" cy="42" r="11" fill="#C21F4A"/></svg><h3>Tortas</h3><p>Desde 10 porciones, con el mensaje que quieras.</p></article>
+  <article class="cosa"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 66h60l-9 40H39z" fill="#1D2B4F"/><path d="M43 66l4 40M60 66v40M77 66l-4 40" stroke="#D5E8FB" stroke-width="3"/><path d="M24 64c-4-14 10-20 14-20 2-16 40-20 46 0 10 0 16 10 12 20z" fill="#F7B9C9"/><circle cx="62" cy="26" r="9" fill="#C21F4A"/></svg><h3>Cupcakes</h3><p>Cajas de 6 y 12, en cuatro sabores.</p></article>
+  <article class="cosa"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="48" cy="66" r="32" fill="#D79A5B"/><circle cx="78" cy="50" r="28" fill="#E8B77C"/><g fill="#5B2E18"><circle cx="40" cy="60" r="5"/><circle cx="54" cy="80" r="5"/><circle cx="72" cy="42" r="5"/><circle cx="88" cy="54" r="5"/><circle cx="74" cy="62" r="4"/></g></svg><h3>Galletas</h3><p>Por docena, para regalar o para ti.</p></article>
+</div></div></section>
+<section class="pasos"><div class="w"><h2>Encargar es fácil</h2><ol><li><b>Escríbenos</b>Cuéntanos la fecha y cuántas personas son.</li><li><b>Elige el sabor</b>Te mandamos opciones y el valor final.</li><li><b>Recíbela</b>La recoges o te la llevamos.</li></ol></div></section>
+<section><div class="w info"><dl><div><dt>Horario</dt><dd>Martes a sábado, 9 a. m. a 6 p. m.</dd></div><div><dt>Zona de entrega</dt><dd>Medellín y Envigado</dd></div><div><dt>Con anticipación</dt><dd>Encarga con 2 días</dd></div></dl><div class="cierre"><h2>¿Qué celebramos?</h2><p>Respondemos el mismo día.</p><a class="btn" href="#" data-aviso="Ejemplo: aquí se abriría WhatsApp con el mensaje ya escrito.">Escribir por WhatsApp</a></div></div></section>
+</main>
+<footer><div class="w">Dulce Nube es un negocio ficticio. Sitio de ejemplo hecho por Kael Core.</div></footer>
+<script src="../ejemplo.js"></script>
+</body>
+</html>

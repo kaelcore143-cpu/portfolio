@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { packs } from "@/content/offers";
 import { projects } from "@/content/projects";
 import { SITE_URL } from "@/lib/asset";
 
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1 },
     { path: "/servicios/", priority: 0.8 },
     { path: "/paquetes/", priority: 0.9 },
+    ...packs.map((p) => ({ path: `/paquetes/${p.id}/`, priority: 0.8 })),
     { path: "/proyectos/", priority: 0.8 },
     { path: "/contacto/", priority: 0.7 },
     ...projects.map((p) => ({ path: `/proyectos/${p.slug}/`, priority: 0.6 })),

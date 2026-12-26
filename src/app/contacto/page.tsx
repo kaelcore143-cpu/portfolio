@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { Pose } from "@/components/brand";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { PageHero, ProcessGrid, SectionHeading } from "@/components/ui";
+import { FaqList, PageHero, ProcessGrid, SectionHeading } from "@/components/ui";
 import { WaLink } from "@/components/WaLink";
-import { contact, process } from "@/content/site";
+import { contact, faq, process } from "@/content/site";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -23,12 +24,14 @@ export default function ContactoPage() {
         accent="tu web"
         lead="Escríbeme por WhatsApp y respondo en máximo 1 día hábil con tres preguntas: objetivo, plazo y presupuesto. Desde ahí te paso una propuesta por escrito."
         crumbs={[{ label: "Contacto" }]}
+        pose="celular"
       />
 
       <section className="section section--tight" aria-label="Canales de contacto">
         <div className="section-inner">
           <div className="contact-grid">
-            <article className="contact-card contact-card--primary reveal">
+            <article className="contact-card contact-card--primary fx-spot reveal">
+              <Pose name="pulgar" className="contact-mascot" />
               <span className="mono contact-kicker">Canal principal</span>
               <h2 className="contact-title">
                 <Icon name="whatsapp" /> WhatsApp
@@ -38,7 +41,7 @@ export default function ContactoPage() {
                 <Icon name="whatsapp" /> Escribir por WhatsApp
               </WaLink>
             </article>
-            <article className="contact-card reveal">
+            <article className="contact-card fx-spot reveal">
               <span className="mono contact-kicker">También</span>
               <h2 className="contact-title">
                 <Icon name="instagram" /> Instagram
@@ -70,8 +73,15 @@ export default function ContactoPage() {
 
       <section className="section" aria-label="Qué pasa después">
         <div className="section-inner">
-          <SectionHeading index="(002) — Qué pasa después" title="De la consulta" accent="a la entrega" />
+          <SectionHeading index="(002) — Qué pasa después" title="De la consulta" accent="a la entrega" pose="cafe" />
           <ProcessGrid steps={process} />
+        </div>
+      </section>
+
+      <section id="preguntas" className="section section--alt" aria-label="Preguntas frecuentes">
+        <div className="section-inner">
+          <SectionHeading index="(003) — Preguntas frecuentes" title="Antes de" accent="escribirme" pose="encogido" />
+          <FaqList items={faq} />
         </div>
       </section>
     </>

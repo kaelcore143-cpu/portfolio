@@ -22,6 +22,14 @@ export const packs: Pack[] = [
       "Dominio el primer año + hosting",
       "2 rondas de ajustes",
     ],
+    level: 1,
+    example: {
+      name: "Dulce Nube",
+      intro: "Una pastelería por encargo. Todo en una sola página: qué vende, cómo pedir y un botón directo a WhatsApp.",
+      tryIt: ["Baja por la página completa", "Toca “Encargar mi torta”"],
+    },
+    pose: "nivel1",
+    highlights: ["1 página (landing única)", "SEO on-page básico", "Botón de WhatsApp"],
     ctaLabel: "Quiero Emprendedor",
     waMessage: "Hola, me interesa el paquete Emprendedor. ¿Me pasas detalles, plazo y precio final?",
   },
@@ -42,6 +50,14 @@ export const packs: Pack[] = [
       "Dominio el primer año + hosting",
       "2 rondas de ajustes",
     ],
+    level: 2,
+    example: {
+      name: "Filo Norte",
+      intro: "Una barbería activa en redes. Suma la galería de trabajos y los enlaces a todas sus cuentas.",
+      tryIt: ["Mira la galería de cortes", "Toca los botones de redes"],
+    },
+    pose: "nivel2",
+    highlights: ["Todo lo de Emprendedor", "Enlaces a todas tus redes", "Testimonios o galería"],
     ctaLabel: "Quiero Impulso",
     featured: true,
     waMessage: "Hola, me interesa el paquete Impulso. ¿Me pasas detalles, plazo y precio final?",
@@ -63,6 +79,14 @@ export const packs: Pack[] = [
       "Dominio el primer año + hosting",
       "2 rondas de ajustes",
     ],
+    level: 3,
+    example: {
+      name: "Vivero Raíz",
+      intro: "Una tienda de plantas. El cliente busca, filtra, arma su pedido y lo envía por WhatsApp.",
+      tryIt: ["Busca “cactus”", "Filtra por categoría", "Agrega plantas al pedido"],
+    },
+    pose: "nivel3",
+    highlights: ["Catálogo con categorías", "Búsqueda simple y acceso por QR", "Pedidos por WhatsApp"],
     ctaLabel: "Quiero Catálogo",
     waMessage: "Hola, me interesa el paquete Catálogo. ¿Me pasas detalles, plazo y precio final?",
   },
@@ -83,10 +107,30 @@ export const packs: Pack[] = [
       "Dominio el primer año + hosting",
       "2 rondas de ajustes",
     ],
+    level: 4,
+    example: {
+      name: "Altiplano",
+      intro: "Un estudio de arquitectura con cinco páginas propias y formulario de contacto.",
+      tryIt: ["Navega por el menú", "Entra a Proyectos", "Llena el formulario en Contacto"],
+    },
+    pose: "nivel4",
+    highlights: ["3 a 5 páginas", "Arquitectura de contenidos", "Formulario o WhatsApp"],
     ctaLabel: "Quiero Web Completa",
     waMessage: "Hola, me interesa el paquete Web Completa. ¿Me pasas detalles, plazo y precio final?",
   },
 ];
+
+/** Lo que incluyen todos los paquetes (franja bajo las tarjetas). */
+export const packIncludesAll = [
+  "Dominio el primer año",
+  "Hosting",
+  "Diseño responsive",
+  "2 rondas de ajustes",
+];
+
+export function getPack(id: string): Pack | undefined {
+  return packs.find((p) => p.id === id);
+}
 
 /** Nota de escalado mostrada bajo la tabla comparativa. */
 export const priceNote =

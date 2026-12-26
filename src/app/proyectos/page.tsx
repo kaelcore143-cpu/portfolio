@@ -21,11 +21,12 @@ export default function ProyectosPage() {
         accent="seleccionados"
         lead="Sitios publicados para negocios reales. Las capturas son de las portadas en producción; cada caso enlaza al sitio en vivo."
         crumbs={[{ label: "Proyectos" }]}
+        pose="sentado"
       />
       <section className="section section--tight" aria-label="Lista de proyectos">
         <div className="section-inner">
           {projects.length ? (
-            <div className="masonry">
+            <div className="project-grid">
               {projects.map((p) => (
                 <ProjectCard key={p.slug} project={p} />
               ))}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { brand, contact } from "@/content/site";
+import { Wordmark } from "./brand";
 import { Icon } from "./Icon";
 import { WaLink } from "./WaLink";
 
@@ -8,10 +9,13 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="footer-inner">
-        <span>
-          © {year} {brand.name}
-          {brand.registered} <span className="footer-symbol"> {brand.symbol}</span> NOT EQUAL.
-        </span>
+        <div className="footer-brand">
+          <Wordmark />
+          <span>
+            © {year} {brand.name}
+            {brand.registered} · NOT EQUAL.
+          </span>
+        </div>
         <nav className="footer-links" aria-label="Enlaces del pie de página">
           <Link href="/servicios/">Servicios</Link>
           <Link href="/proyectos/">Proyectos</Link>

@@ -1,3 +1,7 @@
+import type { MascotPose } from "@/components/mascot/k01-data";
+
+export type { MascotPose };
+
 /* Tipos del contenido del sitio.
    Cualquier campo obligatorio que falte hace fallar el build
    (TypeScript) en vez de dejar la página rota en producción. */
@@ -49,6 +53,9 @@ export interface Service {
   title: string;
   description: string;
   deliverables: string[];
+  /** Escena decorativa de la tarjeta en /servicios/ (solo PC):
+      una imagen de public/ y la pose de la mascota que la acompaña. */
+  art?: { image: string; w: number; h: number; pose: MascotPose };
 }
 
 export interface Pack {
@@ -63,10 +70,26 @@ export interface Pack {
   tagline: string;
   idealFor: string;
   features: string[];
+  /** 2–3 puntos clave que se muestran en la tarjeta de la home. */
+  highlights: string[];
   ctaLabel: string;
   waMessage: string;
   /** Paquete destacado ("Recomendado") en la página de paquetes. */
   featured?: boolean;
+  /** Nivel de poder (1 a 4): ordena los paquetes y llena el medidor. */
+  level: 1 | 2 | 3 | 4;
+  /** Sitio de ejemplo en public/ejemplos/<id>/ (negocio ficticio). */
+  example: {
+    name: string;
+    intro: string;
+    /** Cosas que el visitante puede probar dentro del ejemplo. */
+    tryIt: string[];
+  };
+  /** Pose de la mascota K-01 que representa el paquete. */
+  pose: MascotPose;
+  /** Ilustración del personaje del paquete (en public/). Si falta,
+      la página del paquete muestra un espacio reservado. */
+  character?: { src: string; alt: string };
 }
 
 /** Fila de la tabla comparativa de paquetes.
