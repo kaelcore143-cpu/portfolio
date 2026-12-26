@@ -459,10 +459,11 @@ ul { list-style: none; }
   background: transparent;
   transition: background var(--duration) var(--ease);
   overflow: hidden;
+  isolation: isolate; /* velo y barrido del hover quedan detrás del contenido */
   min-height: 13rem;
 }
 .service-card::after {
-  content: ''; position: absolute; inset: 0;
+  content: ''; position: absolute; inset: 0; z-index: -1;
   background: var(--color-surface-2); opacity: 0;
   transition: opacity var(--duration) var(--ease); pointer-events: none;
 }
@@ -470,7 +471,7 @@ ul { list-style: none; }
 .service-card:hover::after { opacity: 0.35; }
 /* Barrido diagonal al pasar el cursor */
 .service-card::before {
-  content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: -60%; width: 40%;
   background: linear-gradient(90deg, transparent, rgba(165, 31, 40, 0.22), transparent);
   transform: skewX(-20deg); transition: left 0.55s ease; pointer-events: none;
 }
@@ -483,7 +484,8 @@ ul { list-style: none; }
   color: var(--color-text-muted); display: block; margin-bottom: var(--space-5);
   transition: color var(--duration) var(--ease);
 }
-.service-icon { font-size: 1.5rem; color: var(--color-primary-text); margin-bottom: var(--space-4); transition: color var(--duration) var(--ease); }
+/* fit-content: así el giro del hover es sobre el propio ícono y no sobre todo el ancho de la tarjeta */
+.service-icon { width: fit-content; font-size: 1.5rem; color: var(--color-primary-text); margin-bottom: var(--space-4); transition: color var(--duration) var(--ease); }
 .service-card h3 {
   font-family: var(--font-display); font-weight: 600;
   font-size: 1.2rem; margin-bottom: var(--space-2); text-transform: uppercase; letter-spacing: -0.01em;
