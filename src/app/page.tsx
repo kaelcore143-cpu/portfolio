@@ -45,10 +45,9 @@ export default function HomePage() {
               {brand.kicker} <span className="symbol">{brand.symbol}</span>
             </p>
             <h1 className="hero-title">
-              {brand.headline}{" "}
-              <span className="accent">{brand.headlineAccent}</span>
+              <span className="hero-line">{brand.headline}</span>{" "}
+              <span className="hero-line accent">{brand.headlineAccent}</span>
             </h1>
-            <p className="hero-desc">{brand.description}</p>
             <div className="hero-btns">
               <WaLink message={contact.messages.hero} className="btn btn-primary">
                 <Icon name="whatsapp" /> Cotizar mi web

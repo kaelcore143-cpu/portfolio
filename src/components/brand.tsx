@@ -78,6 +78,9 @@ export function Pose({
       width={w}
       height={h}
       loading={eager ? "eager" : "lazy"}
+      // Prioridad baja: sin esto React precarga cada pose "eager" en TODAS las páginas
+      // (incluida la del 404) y la consola avisa "preloaded but not used".
+      fetchPriority={eager ? "low" : undefined}
       decoding="async"
       draggable={false}
       className={["pose", `pose--${name}`, className ?? ""].filter(Boolean).join(" ")}

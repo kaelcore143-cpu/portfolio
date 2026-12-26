@@ -241,6 +241,29 @@ q=base(torsoL); q.put('body','c',limb((222,268,25),(290,342,28)),JR); finish(q);
 q.put('body','c',limb((290,344,28),(300,276,26),(300,262,25)),(290,350,22,50)); q.put('body','c',limb((286,262,13),(262,248,9)),(296,262,12,22))
 q.done('celular',[('telefono','r',poly2([(281,212),(295,216),(291,231),(277,227)]))])
 
+# herramientas de los servicios: todas apuntan a la izquierda, donde va la pantalla de la escena
+def tramo(a,b,w,t0,t1,w1=None):
+    """Tramo t0-t1 de una barra de a hacia b (ancho w, o de w a w1)."""
+    a,b=np.array(a,float),np.array(b,float); d=b-a; n=np.array([-d[1],d[0]])/np.hypot(*d)/2; w1=w if w1 is None else w1
+    return poly([tuple(a+d*t0+n*w),tuple(a+d*t1+n*w1),tuple(a+d*t1-n*w1),tuple(a+d*t0-n*w)],1.2)
+IZQ=limb((144,268,25),(84,336,27),(34,262,26))                      # brazo izquierdo con el puño arriba
+PUNO=limb((34,262,26),(35,262,26))|limb((46,250,14),(62,232,9))
+def con_herramienta(n,capas,extra=()):
+    q=base(torso); q.put('body','c',limb((224,266,25),(286,332,27),(262,388,27)),JR); q.put('body','c',IZQ,JL); finish(q)
+    for col,m in capas: q.put(n,col,m)
+    q.put('body','c',PUNO,(52,286,26,50)); q.done(n,extra)
+A_,B_=(78,372),(-34,92)
+con_herramienta('lapiz',[('r2',tramo(A_,B_,40,0,.09)),('c',tramo(A_,B_,40,.09,.16)),('r',tramo(A_,B_,40,.16,.80)),('c',tramo(A_,B_,40,.80,1,3)),('g',tramo(A_,B_,15,.925,1,3))])
+gx,gy=14,152
+con_herramienta('lupa',[('r',tramo((52,340),(27,206),25,0,1)),('r',np.hypot(xx-gx,yy-gy)<62),('n',np.hypot(xx-gx,yy-gy)<44)],
+ [('lupa','c',taper([(gx-31,gy+6),(gx-30,gy-26),(gx-2,gy-33)],8)),('lupa','g',circ(gx+15,gy+15,6))])
+wx,wy=-2,132; boca=tramo((wx+14,wy+34),(wx-26,wy-62),33,.28,1.2)
+con_herramienta('llave',[('m',(tramo((62,366),(wx+6,wy+22),31,0,1)|(np.hypot(xx-wx,yy-wy)<49)|(np.hypot(xx-62,yy-366)<24))&~boca)])
+q=base(torso); q.put('body','c',limb((224,268,24),(292,338,28)),JR); q.put('body','c',limb((144,268,24),(78,338,28)),JL); finish(q)
+q.put('carta','c',poly([(116,222),(254,222),(254,366),(116,366)],4)); q.put('body','c',limb((292,340,28),(254,334,24)),(296,320,18,34)); q.put('body','c',limb((78,340,28),(116,334,24)),(74,320,18,34))
+QR=["1110111","1010101","1110011","0001100","1110101","1011010","1110111"]; s_=14.5
+q.done('carta',[('carta','k',''.join(poly2([(134+i*s_,236+j*s_),(134+(i+1)*s_,236+j*s_),(134+(i+1)*s_,236+(j+1)*s_),(134+i*s_,236+(j+1)*s_)]) for j,r in enumerate(QR) for i,c in enumerate(r) if c=='1'))])
+
 # ---------- niveles de poder (paquetes) ----------
 # Mismo personaje de cuerpo completo en un lienzo común: cada nivel suma energía y símbolos de su paquete.
 OX,OY,W,H=170,190,730,790; OFF[:]=[OX,OY]; HMAX=600
@@ -334,8 +357,8 @@ armar('nivel4',cuerpo(((96,572),(164,592)),((196,556),(276,520)),(114,250)),
 
 # ---------- exportar ----------
 LABEL={'saludo':'Saludando','frente':'De frente','perfil':'De perfil','espalda':'De espalda','sentado':'Sentada','laptop':'En la laptop','pensando':'Pensando','relajado':'Relajada','leyendo':'Leyendo','durmiendo':'Durmiendo',
- 'celebrar':'Celebrando','senalar':'Señalando','idea':'¡Idea!','pulgar':'Pulgar arriba','encogido':'¿Y ahora?','cruzado':'Brazos cruzados','corazon':'Con cariño','cafe':'Con café','celular':'En el celular','gamer':'Jugando','nivel1':'Nivel 1 · Chispa','nivel2':'Nivel 2 · Impulso','nivel3':'Nivel 3 · Órbita','nivel4':'Nivel 4 · Poder total'}
-FILL={'c':'#E6D8D1','r':'url(#g)','k':'#0B0B0B','n':'#0B0B0B','f':'#3F0910','g':'#B8F23B','r2':'#FF5A55'}
+ 'celebrar':'Celebrando','senalar':'Señalando','idea':'¡Idea!','pulgar':'Pulgar arriba','encogido':'¿Y ahora?','cruzado':'Brazos cruzados','corazon':'Con cariño','cafe':'Con café','celular':'En el celular','gamer':'Jugando','lapiz':'Diseñando','lupa':'Investigando','llave':'Reparando','carta':'Con el QR','nivel1':'Nivel 1 · Chispa','nivel2':'Nivel 2 · Impulso','nivel3':'Nivel 3 · Órbita','nivel4':'Nivel 4 · Poder total'}
+FILL={'c':'#E6D8D1','r':'url(#g)','k':'#0B0B0B','n':'#0B0B0B','f':'#3F0910','g':'#B8F23B','r2':'#FF5A55','m':'#9A9A9A'}
 RIGHT_TAIL={'perfil','espalda','relajado'}
 CSS=("g{transform-box:fill-box}"
  ".f{transform-origin:50% 100%;animation:b 3.6s ease-in-out infinite}@keyframes b{50%{transform:scaleY(1.012)}}"
@@ -393,6 +416,7 @@ for n,p in P.items():
         if L['part']!=cur: g+=('</g>' if cur else '')+f'<g class="{L["part"]}">'; cur=L['part']
         c=L['col']; plain=c in('f','g','r2') or L['part']=='patch'
         plain|=L['part']=='control' and c!='n'
+        plain|=L['part']=='carta' and c=='k' or L['part']=='lupa' and c=='c'
         st='' if plain else ' stroke="#E6D8D1" stroke-width="5"' if c=='n' else ' stroke="#0B0B0B"'
         g+=f'<path d="{L["d"]}" fill="{FILL[c]}"{st}/>'
     css=CSS+PROPS+EXTRA.get(n,'')+('.tail{transform-origin:0 0}' if n in RIGHT_TAIL else '')+"@media (prefers-reduced-motion:reduce){*{animation:none!important}}"

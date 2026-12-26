@@ -1309,10 +1309,11 @@ ul { list-style: none; }
   padding: calc(var(--nav-height) + clamp(2.5rem, 6vw, 4.5rem)) var(--gutter) clamp(2.5rem, 5vw, 3.5rem);
 }
 .hero--center .hero-inner { display: flex; flex-direction: column; align-items: center; text-align: center; height: 100%; }
-.hero--center .hero-main { display: flex; flex-direction: column; align-items: center; max-width: 60rem; margin: auto 0; }
+.hero--center .hero-main { display: flex; flex-direction: column; align-items: center; margin: auto 0; }
 .hero--center .hero-kicker { margin-bottom: var(--space-5); }
-.hero--center .hero-title { text-wrap: balance; --text-hero: clamp(2.6rem, 6vw, 5.2rem); line-height: 0.96; margin-bottom: var(--space-5); overflow: visible; }
-.hero--center .hero-desc { font-size: 1.1rem; max-width: 52ch; margin: 0 auto var(--space-6); }
+/* El título es el protagonista: ocupa el ancho en PC y cuatro líneas grandes en celular. */
+.hero--center .hero-title { --text-hero: clamp(4rem, 10vw, 10rem); line-height: 0.9; letter-spacing: -.045em; margin-bottom: clamp(2rem, 3.4vw, 3rem); overflow: visible; max-width: none; }
+.hero-line { display: block; }
 .hero--center .hero-btns { justify-content: center; }
 .hero--center .hero-meta--inline {
   justify-content: center; gap: var(--space-4) clamp(2rem, 6vw, 5rem);
@@ -1322,6 +1323,7 @@ ul { list-style: none; }
 .hero--center .hero-meta--inline div { align-items: center; }
 @media (max-width: 640px) {
   .hero--center { min-height: 0; }
+  .hero--center .hero-title { --text-hero: clamp(3.6rem, 20.5vw, 7.5rem); }
   .hero--center .hero-btns { width: 100%; flex-direction: column; }
   .hero--center .hero-btns .btn { width: 100%; }
   .hero--center .hero-meta--inline { gap: var(--space-4) var(--space-6); }
@@ -1484,7 +1486,7 @@ html { background: var(--obsidian); }
 
 /* ── Hero ── */
 .hero--center { overflow: hidden; isolation: isolate; }
-.hero--center .hero-ascii { opacity: .55; }
+.hero--center .hero-ascii { opacity: .26; }
 .hero-glow {
   position: absolute; inset: -20% -10% auto; height: 120%; z-index: -1; pointer-events: none;
   background:
@@ -1501,12 +1503,11 @@ html { background: var(--obsidian); }
   filter: drop-shadow(0 0 40px rgba(196, 42, 58, .35));
   animation: mark-breathe 8s ease-in-out infinite alternate;
 }
-@keyframes mark-breathe { from { opacity: .38; } to { opacity: .55; } }
+@keyframes mark-breathe { from { opacity: .22; } to { opacity: .34; } }
 .hero--center .hero-kicker { color: var(--acid-green); }
 .hero--center .hero-kicker .symbol { color: var(--brand-red-text); }
 .hero--center .hero-title { color: var(--industrial-white); text-shadow: 0 2px 30px rgba(0,0,0,.6); }
 .hero--center .hero-title .accent { color: var(--brand-red-text); }
-.hero--center .hero-desc { color: #CFCCC4; }
 .hero--center .hero-meta--inline { border-top: 1px solid rgba(242, 240, 234, .14); }
 .hero--center .hero-meta--inline dt { color: var(--concrete-gray); }
 .hero--center .hero-meta--inline .dot { color: var(--acid-green); animation: dot-pulse 1.6s ease-in-out infinite; }
@@ -1814,19 +1815,21 @@ main, .site-footer { position: relative; z-index: 1; }
   .contact-mascot { display: none; } /* la pose del encabezado ya queda justo encima */
 }
 
-/* Ilustración de la tarjeta ancha de servicios: solo PC y solo si la tarjeta
-   ocupa la fila completa. Oculta no se descarga (loading="lazy"). */
+/* Ilustración de cada servicio en /servicios/: solo PC. Una tarjeta por fila,
+   con la escena alternando de lado. Oculta no se descarga (loading="lazy"). */
 .service-art { display: none; }
 @media (min-width: 861px) {
-  .services-grid--detailed > .service-card:last-child:nth-child(2n + 1) .service-art {
+  .services-grid--detailed { grid-template-columns: 1fr; }
+  .services-grid--detailed > .service-card { grid-column: 1 / -1; min-height: 22.3rem; padding-right: 52%; }
+  .services-grid--detailed > .service-card:nth-child(even) { padding-right: clamp(1.5rem, 3vw, 2.6rem); padding-left: 56%; }
+  .service-art {
     position: absolute; right: clamp(1rem, 4vw, 4.5rem); bottom: 0; top: 0;
     display: flex; align-items: flex-end; pointer-events: none;
   }
+  .service-card:nth-child(even) .service-art { right: auto; left: clamp(1rem, 4vw, 4.5rem); }
   .service-art-screen { height: auto; width: clamp(15rem, 27vw, 23rem); align-self: center; }
   .service-art-pose { height: clamp(10rem, 17vw, 15.5rem); width: auto; margin-left: -1.5rem; }
-}
-@media (min-width: 1101px) {
-  .services-grid--detailed > .service-card:last-child:not(:nth-child(3n + 1)) .service-art { display: none; }
+  .service-art .pose--laptop { height: clamp(8.5rem, 14.5vw, 13.2rem); margin-left: -2.2rem; }
 }
 
 /* ── Niveles de poder de los paquetes ── */
