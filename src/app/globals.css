@@ -1537,27 +1537,6 @@ html { background: var(--obsidian); }
   76%, 100% { transform: scale(0); opacity: 0; }
 }
 
-/* ── Mascota (sprite 9 cuadros) ── */
-.mascot {
-  display: inline-block; flex: none;
-  height: var(--mascot-h, 140px); aspect-ratio: 177 / 300;
-  background: url("/assets/mascota/mascota-saludo.webp") 0 0 / 900% 100% no-repeat;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .5)) drop-shadow(0 0 1px rgba(238, 225, 221, .5));
-}
-.mascot--wave { animation: mascot-wave 3.2s infinite; animation-timing-function: step-end; }
-@keyframes mascot-wave {
-  0% { background-position-x: 0%; }
-  46.00% { background-position-x: 12.500%; }
-  52.75% { background-position-x: 25.000%; }
-  59.50% { background-position-x: 37.500%; }
-  66.25% { background-position-x: 50.000%; }
-  73.00% { background-position-x: 62.500%; }
-  79.75% { background-position-x: 75.000%; }
-  86.50% { background-position-x: 87.500%; }
-  93.25% { background-position-x: 100.000%; }
-  100% { background-position-x: 0%; }
-}
-
 /* ── Cinta ── */
 .marquee {
   background: linear-gradient(90deg, var(--crimson), #8e1a2a 50%, var(--crimson));
@@ -1684,7 +1663,6 @@ main, .site-footer { position: relative; z-index: 1; }
 }
 @keyframes aura { from { transform: scale(.9); opacity: .7; } to { transform: scale(1.08); opacity: 1; } }
 .character-mark { position: absolute; top: 9%; left: 50%; width: 70%; translate: -50% 0; color: var(--pack); opacity: .22; --gm-cut: var(--obsidian); }
-.character-mascot { position: relative; z-index: 1; margin-bottom: 4%; height: auto !important; width: 52%; aspect-ratio: 177 / 300; }
 .character-img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
 .character-badges { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .badge {
@@ -1709,7 +1687,7 @@ main, .site-footer { position: relative; z-index: 1; }
     radial-gradient(40rem 20rem at 20% 110%, rgba(184, 242, 59, .12), transparent 70%),
     linear-gradient(135deg, var(--crimson) 0%, #8a1826 50%, var(--brand-red-deep) 100%);
 }
-.cta-mascot { position: absolute; left: clamp(.5rem, 5vw, 5rem); bottom: 0; z-index: 1; }
+.cta-mascot { position: absolute; left: clamp(.5rem, 4vw, 4rem); bottom: 0; z-index: 1; }
 .cta-band .btn-primary { background: var(--acid-green); border-color: var(--acid-green); color: var(--obsidian); }
 .cta-band .btn-primary:hover { background: var(--industrial-white); border-color: var(--industrial-white); }
 .cta-band .btn-ghost { border-color: rgba(242, 240, 234, .5); color: var(--industrial-white); }
@@ -1727,9 +1705,8 @@ main, .site-footer { position: relative; z-index: 1; }
 .faq-item summary:hover { color: var(--acid-green); }
 .faq-item[open] summary { color: var(--brand-red-text); }
 .contact-card--primary { background: radial-gradient(30rem 16rem at 100% 0%, rgba(111, 20, 32, .5), transparent 70%), var(--color-surface); }
-.contact-mascot { position: absolute; right: var(--space-5); top: calc(var(--space-5) * -1 - 40px); }
+.contact-mascot { position: absolute; right: var(--space-5); bottom: 100%; } /* asomada sobre el borde de la tarjeta */
 .contact-card { overflow: visible; }
-.notfound-mascot { margin-bottom: var(--space-5); }
 .case-nav-link:hover { border-color: var(--acid-green); }
 .reveal.visible { transition-timing-function: var(--ease-out); }
 .js-reveal .services-grid > .reveal:nth-child(2), .js-reveal .pack-teaser-grid > .reveal:nth-child(2), .js-reveal .project-grid > .reveal:nth-child(2), .js-reveal .process-grid > .reveal:nth-child(2) { transition-delay: .08s; }
@@ -1741,21 +1718,18 @@ main, .site-footer { position: relative; z-index: 1; }
   .hero-mascot { position: relative; right: auto; bottom: auto; margin: var(--space-6) auto 0; }
   .speech-bubble { margin-left: 0; }
   .hero-mark { width: 120vw; top: 34%; opacity: .4; }
-  .cta-mascot { position: relative; left: auto; display: block; margin: 0 auto -1px; height: 110px !important; }
   .cta-band { padding-bottom: 0; }
   .cta-band .section-inner { padding-bottom: clamp(3rem, 8vw, 4rem); }
   .character-slot { position: static; }
 }
 @media (max-width: 640px) {
-  .hero-mascot .mascot { height: 120px !important; }
   .badge { font-size: .68rem; padding: .35rem .6rem; max-width: 52%; }
-  .contact-mascot { height: 90px !important; top: -60px; right: var(--space-4); }
   .service-mini-list > li .service-mini-icon { animation: none; }
 }
 
 /* ── Movimiento reducido: sin bucles (la lámpara ASCII sigue al 45%, ver AsciiLava) ── */
 @media (prefers-reduced-motion: reduce) {
-  .mascot--wave, .hero-mark, .hero-glow, .speech-bubble,
+  .hero-mark, .hero-glow, .speech-bubble,
   .marquee-track .symbol, .pack-flag, .pack-teaser--featured::before, .character-aura, .character-mark,
   .badge, .wa-float::before, .service-mini-icon, .hero--center .hero-meta--inline .dot { animation: none !important; }
   .speech-bubble { transform: none; opacity: 1; }
@@ -1840,6 +1814,23 @@ main, .site-footer { position: relative; z-index: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .section-pose, .page-hero-pose, .character-pose, .notfound-pose, .hero-mark { animation: none !important; }
+}
+
+/* K-01 saludando en el inicio y en el cierre de cada página */
+.hero-mascot-pose { height: clamp(9.5rem, 15vw, 13rem); width: auto; }
+.cta-mascot { height: clamp(8rem, 14vw, 12.5rem); width: auto; }
+.contact-mascot { height: 6rem; width: auto; }
+@media (max-width: 860px) {
+  /* Apoyada en el borde inferior, nunca flotando */
+  .hero--center { padding-bottom: 0; }
+  .hero-mascot-pose { height: 9.5rem; }
+  .cta-band { display: flex; flex-direction: column; }
+  .cta-band .section-inner { width: 100%; padding-bottom: var(--space-6); }
+  .cta-mascot { order: 2; position: relative; left: auto; height: 9rem; margin: 0 auto; }
+  /* A la izquierda, para que el botón flotante de WhatsApp no tape el globo */
+  .hero-mascot { align-items: flex-start; margin-left: 0; margin-right: auto; width: max-content; }
+  .speech-bubble::after { left: 5rem; }
+  .contact-mascot { display: none; } /* la pose del encabezado ya queda justo encima */
 }
 
 /* Hoja de poses (/mascota/) */

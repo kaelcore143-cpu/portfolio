@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mascot } from "@/components/brand";
+import { Pose } from "@/components/brand";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqList, PageHero, ProcessGrid, SectionHeading } from "@/components/ui";
@@ -31,7 +31,7 @@ export default function ContactoPage() {
         <div className="section-inner">
           <div className="contact-grid">
             <article className="contact-card contact-card--primary fx-spot reveal">
-              <Mascot size={120} className="contact-mascot" />
+              <Pose name="pulgar" className="contact-mascot" />
               <span className="mono contact-kicker">Canal principal</span>
               <h2 className="contact-title">
                 <Icon name="whatsapp" /> WhatsApp

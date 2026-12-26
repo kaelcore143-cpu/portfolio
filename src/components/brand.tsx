@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { K01_POSES, type MascotPose } from "./mascot/k01-data";
 
 /* ============================================================
@@ -52,28 +51,6 @@ export function Wordmark({ className }: { className?: string }) {
       <span>Core</span>
     </span>
   );
-}
-
-/**
- * Mascota de Kael Core saludando (sprite de 9 cuadros, animado con CSS).
- * `wave`: saluda en bucle; si es false se queda quieta.
- * Con prefers-reduced-motion se queda en el primer cuadro.
- */
-export function Mascot({
-  size = 140,
-  wave = true,
-  label = "Mascota de Kael Core saludando",
-  className,
-  style,
-}: {
-  size?: number;
-  wave?: boolean;
-  label?: string;
-  className?: string;
-  style?: CSSProperties;
-}) {
-  const cls = ["mascot", wave ? "mascot--wave" : "", className ?? ""].filter(Boolean).join(" ");
-  return <span className={cls} role="img" aria-label={label} style={{ ["--mascot-h" as string]: `${size}px`, ...style }} />;
 }
 
 /**

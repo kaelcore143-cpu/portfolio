@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AsciiLava } from "@/components/AsciiLava";
-import { GlitchMark, Mascot, Pose } from "@/components/brand";
+import { GlitchMark, Pose } from "@/components/brand";
 import { PackIncludesStrip, PackTeaser, ProjectCard } from "@/components/cards";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
@@ -74,7 +74,7 @@ export default function HomePage() {
           <p className="speech-bubble mono" aria-hidden="true">
             ¡Hola! ¿Hacemos tu web<span className="symbol">?</span>
           </p>
-          <Mascot size={170} />
+          <Pose name="saludo" className="hero-mascot-pose" label="K-01, la mascota de Kael Core, saludando" eager />
         </div>
       </section>
 

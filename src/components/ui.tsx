@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { brand, contact, marquee as marqueeItems } from "@/content/site";
 import type { Faq, MascotPose, ProcessStep } from "@/content/types";
-import { Mascot, Pose } from "./brand";
+import { Pose } from "./brand";
 import { Icon } from "./Icon";
 import { WaLink } from "./WaLink";
 
@@ -163,7 +163,7 @@ export function CtaBand({
 }) {
   return (
     <section className="cta-band" aria-label="Contacto">
-      <Mascot size={150} className="cta-mascot" label="Mascota de Kael Core saludando" />
+      <Pose name="saludo" className="cta-mascot" />
       <div className="section-inner">
         <h2 className="section-title reveal">{title}</h2>
         <p className="reveal">{text}</p>
